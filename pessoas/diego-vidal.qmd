@@ -1,0 +1,22 @@
+---
+title: Luiz Diego Vidal Santos
+subtitle: Coordenação do PLANeT-Inova
+image: ../assets/portrait_2x3midres.jpeg
+about:
+  template: trestles
+  image-width: 12em
+  links:
+    - text: Lattes
+      href: http://lattes.cnpq.br/7491112603328096
+    - text: ORCID
+      href: https://orcid.org/0000-0001-8659-8557
+toc: false
+---
+
+Engenheiro agrônomo e doutor em Propriedade Intelectual e Inovação pela Universidade Federal de Sergipe. Professor visitante no Programa de Pós-Graduação em Planejamento Territorial da Universidade Estadual de Feira de Santana.
+
+## Pesquisa
+
+Estuda o controle da erosão e o uso de fibras vegetais em geotêxteis. No PLANeT-Inova, articula essas questões ao planejamento territorial e à avaliação de tecnologias.
+
+[Publicações selecionadas](../publicacoes.qmd) · [Currículo e projetos](https://diegovidalcv.com.br/) · [Contato](../contato.qmd)

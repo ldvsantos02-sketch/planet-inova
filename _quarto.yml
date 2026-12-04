@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: docs
+lang: pt-BR
+website:
+  title: PLANeT-Inova
+  description: Planejamento territorial, soluções baseadas na natureza e inovação sustentável.
+  navbar:
+    logo: assets/planet-inova.png
+    logo-alt: PLANeT-Inova — início
+    title: false
+    background: "#faf8f3"
+    foreground: "#183c39"
+    right:
+      - text: Início
+        href: index.qmd
+      - text: Pessoas
+        href: pessoas.qmd
+      - text: Pesquisa
+        menu:
+          - text: Linhas de pesquisa
+            href: pesquisa.qmd
+          - text: Projetos
+            href: experimentos.qmd
+          - text: Projetos tecnológicos
+            href: experimentos.qmd#monitoramento
+      - text: Laboratórios
+        href: laboratorios.qmd
+      - publicacoes.qmd
+      - text: Recursos
+        href: biblioteca.qmd
+      - divulgacao.qmd
+      - participar.qmd
+      - contato.qmd
+  page-footer:
+    left: "PLANeT-Inova · UEFS · Feira de Santana, Bahia"
+    right: "[Contato](/contato.qmd)"
+format:
+  html:
+    theme: [cosmo, custom.scss]
+    css: styles.css
+    toc: true
+    toc-title: Nesta página

@@ -1,0 +1,62 @@
+---
+title: Pessoas
+subtitle: Sete pesquisadores e 14 estudantes integram o PLANeT-Inova.
+page-layout: full
+toc: false
+---
+
+::::: {.directory}
+## Pesquisadores
+
+<div class="portrait-grid">
+<article class="researcher"><a href="pessoas/diego-vidal.html"><img src="assets/portrait_2x3midres.jpeg" alt="Retrato de Luiz Diego Vidal Santos" loading="lazy"><h3>Luiz Diego Vidal Santos</h3></a><p>Líder do grupo · Doutorado</p><small>Ingresso: 17/09/2025</small></article>
+<article class="researcher"><a href="https://lattes.cnpq.br/5022174893387665"><img src="assets/alceu.jpg" alt="Retrato de Alceu Pedrotti" loading="lazy"><h3>Alceu Pedrotti</h3></a><p>Pesquisador · Doutorado</p><small>Ingresso: 17/09/2025</small></article>
+<article class="researcher"><a href="https://lattes.cnpq.br/7935943969315043"><img src="assets/francisco.jpg" alt="Retrato de Francisco Sandro Rodrigues Holanda" loading="lazy"><h3>Francisco Sandro Rodrigues Holanda</h3></a><p>Pesquisador · Doutorado</p><small>Ingresso: 17/09/2025</small></article>
+<article class="researcher"><a href="https://lattes.cnpq.br/6473969070540189"><img src="assets/ione.jpg" alt="Retrato de Ione Aparecida Silva da Cruz" loading="lazy"><h3>Ione Aparecida Silva da Cruz</h3></a><p>Pesquisadora · Doutorado</p><small>Ingresso: 18/09/2025</small></article>
+<article class="researcher"><a href="https://lattes.cnpq.br/8337667025544215"><img src="assets/oriana.jpg" alt="Retrato de Oriana Araujo da Silva" loading="lazy"><h3>Oriana Araujo da Silva</h3></a><p>Pesquisadora · Doutorado</p><small>Ingresso: 02/08/2026</small></article>
+<article class="researcher"><a href="https://lattes.cnpq.br/4145734964930935"><img src="assets/renisson.png" alt="Retrato de Renisson Neponuceno de Araújo Filho" loading="lazy"><h3>Renisson Neponuceno de Araújo Filho</h3></a><p>Pesquisador · Doutorado</p><small>Ingresso: 17/09/2025</small></article>
+<article class="researcher"><a href="https://lattes.cnpq.br/0087332003737911"><img src="assets/tania.jpg" alt="Retrato de Tânia Cristina Azevedo" loading="lazy"><h3>Tânia Cristina Azevedo</h3></a><p>Pesquisadora · Doutorado</p><small>Ingresso: 17/09/2025</small></article>
+</div>
+
+## Estudantes
+
+:::: {.lab-grid}
+::: {}
+### Graduação
+
+- Alarico José da Silva Azerêdo
+- Antonio Miguel Silva Almeida
+- Gabriel Paiva de Jesus
+- Janderleia Oliveira Ferreira
+- Kauã de Melo Alves
+- Marcos Oliveira Santos
+:::
+
+::: {}
+### Mestrado
+
+- Emersson Guedes da Silva
+- Ially Silva Santos
+- Otair Lourenço da Silva Júnior
+:::
+
+::: {}
+### Mestrado profissional
+
+- Iana Lima da Silva Moraes
+- Luis Angelo Carneiro Baptista
+- Mickaelly Espirito Santo Santos
+:::
+
+::: {}
+### Doutorado
+
+- Arnon Sillas Novais Souza
+- Catuxe Varjão de Santana Oliveira
+:::
+::::
+
+Vínculos e datas: [Diretório dos Grupos de Pesquisa do CNPq](http://dgp.cnpq.br/dgp/espelhogrupo/3693796619559675). Retratos: Currículos Lattes, [perfil institucional de Renisson na UFRPE](https://www.sigs.ufrpe.br/sigaa/public/docente/portal.jsf?siape=1013158) e acervo do grupo.
+
+[Contato do grupo](contato.qmd){#contato}
+:::::

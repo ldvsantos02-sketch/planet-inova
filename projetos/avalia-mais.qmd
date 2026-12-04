@@ -1,0 +1,11 @@
+---
+title: "Avalia+ · avaliação de projetos de inovação"
+toc: false
+lightbox: true
+---
+
+O grupo desenvolve o Avalia+ para acompanhar cada projeto da submissão ao parecer. A plataforma registra as versões dos documentos e distribui propostas para avaliação cega por pares. [Conheça o fluxo de submissão e avaliação](https://diegovidalcv.com.br/posts/projeto-avalia-mais/).
+
+![Avalia+: página de apresentação da plataforma de processos seletivos.](../assets/tecnologia/avalia.png){fig-alt="Tela de apresentação do Avalia+ com acesso às funcionalidades." width="640" loading="lazy"}
+
+[Voltar aos projetos](../experimentos.qmd#avalia-avaliação-de-projetos-de-inovação)

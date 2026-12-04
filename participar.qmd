@@ -1,0 +1,14 @@
+---
+title: Participar
+subtitle: Iniciação científica, pós-graduação e colaboração
+---
+
+## Estudantes
+
+Se uma das [questões de pesquisa](pesquisa.qmd) se relaciona ao seu curso ou projeto, escreva à coordenação. Informe sua instituição, etapa de formação e a pergunta que gostaria de estudar. Para pós-graduação, consulte também os processos seletivos da UEFS.
+
+## Pesquisadores e parceiros
+
+Para discutir um estudo conjunto, descreva a área de trabalho, o problema observado e os dados de campo já disponíveis. Mapas ou referências públicas ajudam a situar a proposta.
+
+[Entrar em contato](contato.qmd){.btn .btn-primary .rounded-pill}

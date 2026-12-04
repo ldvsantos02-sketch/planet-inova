@@ -1,0 +1,21 @@
+---
+title: "Geocélulas e geogrelhas"
+toc: false
+lightbox: true
+---
+
+O grupo compara duas formas de proteger o solo no talude. As geocélulas confinam o solo em compartimentos, enquanto as geogrelhas reforçam a superfície com uma malha.
+
+::: {.galeria-fibras}
+![Amostra de fibras expandida sobre a bancada.](../assets/fibras/geocelula.jpg){fig-alt="Malha clara aberta em células sobre uma superfície branca." loading="lazy"}
+
+![Instalação da geogrelha sobre o solo da parcela experimental.](../assets/fibras/geogrelha.jpg){fig-alt="Pessoa ajusta a malha ao redor das plantas dentro da parcela." loading="lazy"}
+:::
+
+[Aplicação de geocélulas no Baixo São Francisco](https://diegovidalcv.com.br/posts/projeto-geocelulas/)
+
+## Artigo relacionado
+
+[Geogrelha de fibras de taboa para controle de erosão · Invention Disclosure](https://doi.org/10.1016/j.inv.2024.100025)
+
+[Voltar aos projetos](../experimentos.qmd#geocélulas-e-geogrelhas)

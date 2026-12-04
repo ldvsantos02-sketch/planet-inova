@@ -1,0 +1,72 @@
+---
+pagetitle: Início
+page-layout: full
+toc: false
+anchor-sections: false
+---
+
+::::: {.group-home}
+:::: {.lab-intro}
+::: {}
+[Universidade Estadual de Feira de Santana]{.lab-label}
+
+# PLANeT-Inova
+
+Planejamento Territorial, *Nature-Based Solutions* e Inovação Sustentável.
+
+Formado em 2025 na Universidade Estadual de Feira de Santana, o PLANeT-Inova reúne sete pesquisadores e 14 estudantes para estudar o uso da terra, a restauração ecológica e as relações entre tecnologia, gestão pública e ambiente.
+
+[Conheça a pesquisa](pesquisa.qmd){.btn .btn-primary .rounded-pill} [Pessoas](pessoas.qmd){.btn .btn-outline-primary .rounded-pill}
+:::
+
+::: {}
+![Bacias de captação ao longo de uma estrada rural.](assets/vista_aerea_bacias.jpeg){fig-alt="Vista aérea de técnias de bioengenharia de água e solo (bacias de captação)."}
+:::
+::::
+
+[Projetos](experimentos.qmd) · [Laboratórios e campo](laboratorios.qmd)
+
+## Pesquisas em destaque
+
+:::: {.lab-grid}
+::: {}
+### Água e solo
+
+Geocélulas, drenos de fibras vegetais e materiais que retêm água: o que muda quando cada solução vai para o talude?
+
+[Ver os experimentos de bioengenharia](experimentos.qmd#fibras)
+:::
+
+::: {}
+### Projetos tecnológicos
+
+O CLEANBONER acompanha as condições ambientais com sensores. O ICS Analyzer organiza as leituras de cobertura do solo feitas em campo.
+
+[Conhecer os projetos tecnológicos](experimentos.qmd#monitoramento)
+:::
+
+::: {}
+### Saberes agrícolas tradicionais
+
+Em Jeremoabo (BA), a doutoranda Catuxe Varjão de Santana Oliveira estuda como os saberes agrícolas são praticados e transmitidos no território.
+
+[Conhecer o projeto de salvaguarda](projetos/sistemas-agricolas.qmd)
+:::
+::::
+
+## Linhas de pesquisa
+
+::: {.research-questions}
+<details><summary>Bioengenharia de Solos e Geotêxteis Naturais</summary><p>Como proteger o solo enquanto a vegetação se estabelece? Fibras vegetais e geotêxteis são estudados como materiais para cobrir o terreno e reduzir a erosão. <a href="pesquisa.html#bioengenharia">Ver linha de pesquisa</a>.</p></details>
+
+<details><summary>Inovação Tecnológica e Transferência de Conhecimento</summary><p>Que condições permitem levar uma técnica do laboratório ao campo? A linha trata do desenvolvimento de tecnologias e da circulação do conhecimento entre pesquisadores e usuários. <a href="pesquisa.html#inovação-sustentável">Ver linha de pesquisa</a>.</p></details>
+
+<details><summary>Planejamento Territorial e Sustentabilidade</summary><p>Como o uso da terra afeta a água, o solo e a vegetação? A leitura da paisagem e a cartografia ajudam a comparar alternativas de ocupação do território. <a href="pesquisa.html#planejamento-territorial">Ver linha de pesquisa</a>.</p></details>
+
+<details><summary>Soluções Baseadas na Natureza (NbS) e Restauração Ecológica</summary><p>Como favorecer a recuperação de áreas degradadas? A linha examina o papel da vegetação e dos processos ecológicos no planejamento de intervenções. <a href="pesquisa.html#soluções-baseadas-na-natureza">Ver linha de pesquisa</a>.</p></details>
+
+<details><summary>Sustentabilidade ambiental e governança tributária sustentável para as cidades</summary><p>Como os instrumentos tributários municipais se relacionam com os objetivos ambientais das cidades? A linha aproxima governança urbana, política fiscal e sustentabilidade. <a href="pesquisa.html#governanca">Ver linha de pesquisa</a>.</p></details>
+:::
+
+Grupo formado em 2025 e certificado no [Diretório dos Grupos de Pesquisa do CNPq](http://dgp.cnpq.br/dgp/espelhogrupo/3693796619559675).
+:::::

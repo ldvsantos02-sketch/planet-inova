@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="cisterna.css">
+  <title>Módulo Solar Integrado à Cisterna Chapéu do Padre Cícero (3D)</title>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased p-2 m-0 select-none h-screen flex flex-col overflow-hidden">
+  <div class="flex-1 flex flex-col gap-1.5 min-h-0">
+    <!-- Barra de Controles Ultra-Compacta (1 linha) -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1">
+        <button id="btnViewCistern" class="px-2 py-0.5 rounded font-medium transition bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Cisterna
+        </button>
+        <button id="btnViewModule" class="px-2 py-0.5 rounded font-medium transition bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80">
+          Detalhe
+        </button>
+        <button id="btnLabels" class="px-2 py-0.5 rounded font-medium transition bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80">
+          Rótulos: ON
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
+          <span>Pétalas:</span>
+          <input id="rangeModules" type="range" min="1" max="20" value="12" class="w-14 accent-[var(--primary)]" />
+          <span id="lblModules" class="font-mono tabular-nums w-4 text-[var(--foreground)]">12</span>
+        </label>
+
+        <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
+          <span>Abrir Rosa:</span>
+          <input id="rangeOpen" type="range" min="0" max="100" value="0" class="w-16 accent-[var(--primary)]" />
+          <span id="lblOpen" class="font-mono tabular-nums w-8 text-[var(--foreground)]">0%</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Canvas 3D -->
+    <div class="relative flex-1 w-full rounded-md overflow-hidden border border-slate-700 min-h-0">
+      <canvas id="scene3d" class="block w-full cursor-grab active:cursor-grabbing" style="height: 100%;"></canvas>
+      <div class="absolute top-2 left-2 px-2 py-1 rounded text-[11px] bg-[var(--card)]/85 border border-[var(--card-border)] text-[var(--muted-foreground)] pointer-events-none">
+        Arraste para girar 3D • Role para zoom
+      </div>
+      <div id="modeBadge" class="absolute top-2 right-2 px-2 py-1 rounded text-[11px] font-medium bg-[var(--card)]/90 border border-[var(--card-border)] text-[var(--foreground)] pointer-events-none">
+        Modo Sol: Pétalas Fechadas (Dessalinizando)
+      </div>
+    </div>
+
+    <!-- Legenda Técnica -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[var(--muted-foreground)]">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#d1d5db] border border-gray-500"></span> Aba da Cisterna</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#e0f2fe]/50 border border-[#38bdf8]"></span> Pétala Transparente</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#f59e0b]"></span> Braço Tipo Toldo + Alavanca</span>
+        <span class="flex items-center gap-1"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-[#16a34a]"></span> Calha + Cabo Sincronizador</span>
+      </div>
+      <span id="prodReadout" class="font-mono tabular-nums text-[var(--foreground)]">Sol: ~119 a 162 L/dia (36 m²)</span>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('scene3d');
+    const ctx = canvas.getContext('2d');
+
+    let viewMode = 'cistern'; // 'cistern' | 'module'
+    let showLabels = true;
+    let rotX = 0.50;
+    let rotY = -0.62;
+    let zoom = 0.96;
+    let numModules = 12;
+    let openFrac = 0; // 0 (Fechado / Modo Sol) -> 1 (Aberto 135 deg / Modo Chuva)
+    let time = 0;
+
+    const btnViewCistern = document.getElementById('btnViewCistern');
+    const btnViewModule = document.getElementById('btnViewModule');
+    const btnLabels = document.getElementById('btnLabels');
+    const rangeModules = document.getElementById('rangeModules');
+    const lblModules = document.getElementById('lblModules');
+    const rangeOpen = document.getElementById('rangeOpen');
+    const lblOpen = document.getElementById('lblOpen');
+    const modeBadge = document.getElementById('modeBadge');
+    const prodReadout = document.getElementById('prodReadout');
+
+    function updateReadout() {
+      const areaSol = numModules * 3;
+      if (openFrac < 0.25) {
+        const minL = Math.round(areaSol * 3.3);
+        const maxL = Math.round(areaSol * 4.5);
+        prodReadout.textContent = `Sol: ~${minL} a ${maxL} L/dia (${areaSol} m²)`;
+      } else {
+        const extraArea = Math.round(numModules * 3.4);
+        const totalCap = Math.round(78.5 + extraArea * openFrac);
+        prodReadout.textContent = `Chuva: Captação ampliada ~${totalCap} m²`;
+      }
+    }
+
+    function updateButtons() {
+      if (viewMode === 'cistern') {
+        btnViewCistern.className = 'px-2.5 py-1 rounded font-medium transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+        btnViewModule.className = 'px-2.5 py-1 rounded font-medium transition bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80';
+        rangeModules.disabled = false;
+      } else {
+        btnViewModule.className = 'px-2.5 py-1 rounded font-medium transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+        btnViewCistern.className = 'px-2.5 py-1 rounded font-medium transition bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80';
+        rangeModules.disabled = true;
+      }
+      btnLabels.textContent = showLabels ? 'Rótulos: ON' : 'Rótulos: OFF';
+    }
+
+    btnViewCistern.addEventListener('click', () => {
+      viewMode = 'cistern';
+      rotX = 0.50;
+      rotY = -0.62;
+      zoom = 0.96;
+      updateButtons();
+    });
+
+    btnViewModule.addEventListener('click', () => {
+      viewMode = 'module';
+      rotX = 0.36;
+      rotY = -0.45;
+      zoom = 1.05;
+      updateButtons();
+    });
+
+    btnLabels.addEventListener('click', () => {
+      showLabels = !showLabels;
+      updateButtons();
+    });
+
+    rangeModules.addEventListener('input', (e) => {
+      numModules = parseInt(e.target.value, 10);
+      lblModules.textContent = numModules;
+      updateReadout();
+    });
+
+    rangeOpen.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      openFrac = val / 100;
+      lblOpen.textContent = `${val}%`;
+      if (val < 15) {
+        modeBadge.textContent = 'Modo Sol: Pétalas Fechadas (Dessalinizando)';
+      } else if (val < 75) {
+        modeBadge.textContent = 'Abrindo em Botão de Rosa (Braços Tipo Toldo)';
+      } else {
+        modeBadge.textContent = 'Modo Chuva: Rosa Aberta (Captação Ampliada)';
+      }
+      updateReadout();
+    });
+
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      rotY += dx * 0.008;
+      rotX = Math.max(0.06, Math.min(1.45, rotX + dy * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      canvas.releasePointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.5, Math.min(2.2, zoom - e.deltaY * 0.001));
+    }, { passive: false });
+
+    function project(p, cx, cy, scale) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const x1 = p[0] * cosY - p[2] * sinY;
+      const z1 = p[0] * sinY + p[2] * cosY;
+      const y2 = p[1] * cosX - z1 * sinX;
+      const z2 = p[1] * sinX + z1 * cosX;
+      const dist = 760;
+      const factor = (dist / (dist + z2)) * scale * zoom;
+      return { x: cx + x1 * factor, y: cy - y2 * factor, z: z2 };
+    }
+
+    function faceNormal(p0, p1, p2) {
+      const u = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]];
+      const v = [p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]];
+      const n = [
+        u[1] * v[2] - u[2] * v[1],
+        u[2] * v[0] - u[0] * v[2],
+        u[0] * v[1] - u[1] * v[0]
+      ];
+      const len = Math.hypot(n[0], n[1], n[2]) || 1;
+      return [n[0] / len, n[1] / len, n[2] / len];
+    }
+
+    function shadeColor(hex, factor) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((num >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((num >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((num & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function addQuad(faces, p0, p1, p2, p3, color, alpha = 1, stroke = null) {
+      const n = faceNormal(p0, p1, p2);
+      const light = [0.45, 0.82, 0.35];
+      const dot = n[0] * light[0] + n[1] * light[1] + n[2] * light[2];
+      const brightness = 0.64 + 0.36 * Math.max(0, Math.abs(dot));
+      faces.push({ pts: [p0, p1, p2, p3], color: shadeColor(color, brightness), alpha, stroke });
+    }
+
+    function addTri(faces, p0, p1, p2, color, alpha = 1, stroke = null) {
+      const n = faceNormal(p0, p1, p2);
+      const light = [0.45, 0.82, 0.35];
+      const dot = n[0] * light[0] + n[1] * light[1] + n[2] * light[2];
+      const brightness = 0.64 + 0.36 * Math.max(0, Math.abs(dot));
+      faces.push({ pts: [p0, p1, p2], color: shadeColor(color, brightness), alpha, stroke });
+    }
+
+    // Rotaciona ponto (r, y) ao redor da dobradiça externa (rHinge, yHinge) por angulo theta (rad)
+    // theta = 0: fechado sobre a aba (direção para dentro); theta > 0: abre para cima e para fora!
+    function rotPetalPoint(rLocal, yLocal, rHinge, yHinge, theta, cosA, sinA) {
+      const dr = rLocal - rHinge; // negativo para pontos internos
+      const dy = yLocal - yHinge;
+      const cosT = Math.cos(theta), sinT = Math.sin(theta);
+      // Rotação no plano radial (r, y): girar no sentido horário no plano (r, y) leva -r para +y e depois +r
+      const drRot = dr * cosT - dy * sinT;
+      const dyRot = -dr * sinT + dy * cosT;
+      const rWorld = rHinge + drRot;
+      const yWorld = yHinge + dyRot;
+      return [rWorld * cosA, yWorld, rWorld * sinA];
+    }
+
+    function buildPetal(faces, lines, rIn, rOut, a0, a1, yAba, theta, isDetail) {
+      const hWallIn = 23;
+      const hWallOut = 7;
+      const yHinge = yAba + 5;
+      const rHinge = rOut;
+
+      const c0 = Math.cos(a0), s0 = Math.sin(a0);
+      const c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const am = (a0 + a1) * 0.5;
+      const cm = Math.cos(am), sm = Math.sin(am);
+
+      // 1. Lâmina de água salobra sobre a aba (visível quando fechado ou abrindo)
+      if (openFrac < 0.5) {
+        const pt = (r, ac, as, y) => [r * ac, y, r * as];
+        addQuad(
+          faces,
+          pt(rIn + 2, c0, s0, yAba + 2.2),
+          pt(rOut - 2, c0, s0, yAba + 2.2),
+          pt(rOut - 2, c1, s1, yAba + 2.2),
+          pt(rIn + 2, c1, s1, yAba + 2.2),
+          '#0284c7',
+          0.78 * (1 - openFrac * 2),
+          '#38bdf8'
+        );
+      }
+
+      // 2. Pontos da Pétala Articulada (giram em torno de rHinge, yHinge)
+      const base00 = rotPetalPoint(rIn, yAba, rHinge, yHinge, theta, c0, s0);
+      const base10 = rotPetalPoint(rOut, yAba, rHinge, yHinge, theta, c0, s0);
+      const base11 = rotPetalPoint(rOut, yAba, rHinge, yHinge, theta, c1, s1);
+      const base01 = rotPetalPoint(rIn, yAba, rHinge, yHinge, theta, c1, s1);
+
+      const cv00 = rotPetalPoint(rIn, yAba + hWallIn, rHinge, yHinge, theta, c0, s0);
+      const cv10 = rotPetalPoint(rOut + 2, yAba + hWallOut, rHinge, yHinge, theta, c0, s0);
+      const cv11 = rotPetalPoint(rOut + 2, yAba + hWallOut, rHinge, yHinge, theta, c1, s1);
+      const cv01 = rotPetalPoint(rIn, yAba + hWallIn, rHinge, yHinge, theta, c1, s1);
+
+      // Fechamentos transparentes laterais
+      addQuad(faces, base00, base10, cv10, cv00, '#e0f2fe', 0.16, '#94a3b8');
+      addQuad(faces, base01, base11, cv11, cv01, '#e0f2fe', 0.16, '#94a3b8');
+      addQuad(faces, base00, base01, cv01, cv00, '#cbd5e1', 0.30, '#94a3b8');
+
+      // Cobertura transparente inclinada
+      addQuad(faces, cv00, cv10, cv11, cv01, '#bae6fd', 0.24, '#38bdf8');
+
+      // Moldura Metálica da Pétala
+      const metalW = isDetail ? 3.4 : 1.5;
+      const struts = [
+        [cv00, cv10], [cv10, cv11], [cv11, cv01], [cv01, cv00],
+        [base00, cv00], [base10, cv10], [base11, cv11], [base01, cv01],
+        [base00, base10], [base01, base11], [base00, base01]
+      ];
+      for (const [pA, pB] of struts) {
+        lines.push({ from: pA, to: pB, color: '#475569', width: metalW + 1.2 });
+        lines.push({ from: pA, to: pB, color: '#cbd5e1', width: metalW });
+      }
+
+      // 3. Dobradiça Externa + Alavanca em "L" (Bell-Crank) + Braço Articulado Tipo Toldo
+      const hingeAnchor = [rHinge * cm, yHinge, rHinge * sm];
+      const baseMount = [(rHinge + 8) * cm, yAba - 2, (rHinge + 8) * sm];
+      // Ponto de fixação na pétala (a 35% do comprimento a partir da dobradiça)
+      const armAttach = rotPetalPoint(rHinge - 34, yAba + 6, rHinge, yHinge, theta, cm, sm);
+      // Cotovelo do braço articulado tipo toldo (dobra para baixo/fora quando fecha, estica quando abre)
+      const elbowR = rHinge - 14 + openFrac * 26;
+      const elbowY = yAba + 2 + openFrac * 18;
+      const elbowPt = [elbowR * cm, elbowY, elbowR * sm];
+
+      // Braço articulado tipo toldo (em laranja/âmbar para destaque mecânico)
+      lines.push({ from: baseMount, to: elbowPt, color: '#b45309', width: isDetail ? 4.2 : 2.2 });
+      lines.push({ from: baseMount, to: elbowPt, color: '#f59e0b', width: isDetail ? 2.6 : 1.4 });
+      lines.push({ from: elbowPt, to: armAttach, color: '#b45309', width: isDetail ? 4.2 : 2.2 });
+      lines.push({ from: elbowPt, to: armAttach, color: '#f59e0b', width: isDetail ? 2.6 : 1.4 });
+
+      // Pequeno braço inferior em "L" (bell-crank) ligado ao cabo sincronizador
+      const bellCrankEnd = rotPetalPoint(rHinge, yHinge - 12, rHinge, yHinge, theta, cm, sm);
+      lines.push({ from: hingeAnchor, to: bellCrankEnd, color: '#dc2626', width: isDetail ? 3.5 : 2.0 });
+
+      // 4. Calha Coletora (só atua no Modo Sol quando fechada, ou acompanha borda externa)
+      const g0 = [(rOut + 1) * c0, yAba + 3, (rOut + 1) * s0];
+      const g1 = [(rOut + 1) * c1, yAba + 2, (rOut + 1) * s1];
+      lines.push({ from: g0, to: g1, color: '#16a34a', width: isDetail ? 4.5 : 2.5 });
+
+      return { cv00, cv10, armAttach, elbowPt, bellCrankEnd, hingeAnchor, g1 };
+    }
+
+    function drawCisternScene(faces, lines, particles, labels) {
+      const segs = 32;
+      const rCone = 65;
+      const rAba = 155;
+      const hCone = 44;
+      const hRim = 7;
+
+      for (let i = 0; i < segs; i++) {
+        const a0 = (i / segs) * Math.PI * 2;
+        const a1 = ((i + 1) / segs) * Math.PI * 2;
+        const c0 = Math.cos(a0), s0 = Math.sin(a0);
+        const c1 = Math.cos(a1), s1 = Math.sin(a1);
+
+        addQuad(
+          faces,
+          [rCone * c0, 0, rCone * s0],
+          [rAba * c0, -2, rAba * s0],
+          [rAba * c1, -2, rAba * s1],
+          [rCone * c1, 0, rCone * s1],
+          '#d1d5db', 1, '#9ca3af'
+        );
+        addQuad(
+          faces,
+          [rAba * c0, -2, rAba * s0],
+          [rAba * c0, hRim, rAba * s0],
+          [rAba * c1, hRim, rAba * s1],
+          [rAba * c1, -2, rAba * s1],
+          '#9ca3af', 1
+        );
+        addTri(
+          faces,
+          [0, hCone, 0],
+          [rCone * c0, 2, rCone * s0],
+          [rCone * c1, 2, rCone * s1],
+          '#f3f4f6', 1, '#d1d5db'
+        );
+      }
+
+      const arcStep = (Math.PI * 2) / 20;
+      const gap = 0.02;
+      const theta = openFrac * (135 * Math.PI / 180);
+
+      let prevBell = null;
+      let lastLeverPos = null;
+      for (let m = 0; m < numModules; m++) {
+        const a0 = m * arcStep + gap * 0.5;
+        const a1 = (m + 1) * arcStep - gap * 0.5;
+        const res = buildPetal(faces, lines, rCone, rAba - 2, a0, a1, 1, theta, false);
+
+        // Cabo sincronizador conectando as alavancas em "L" de todas as pétalas
+        if (prevBell) {
+          lines.push({ from: prevBell, to: res.bellCrankEnd, color: '#dc2626', width: 2.0 });
+        }
+        prevBell = res.bellCrankEnd;
+        lastLeverPos = res.hingeAnchor;
+
+        // Animação: Vapor quando fechado (Modo Sol) vs Gotas de Chuva escorrendo para dentro quando aberto (Modo Chuva)
+        const am = (a0 + a1) * 0.5;
+        if (openFrac < 0.25) {
+          const rm = (rCone + rAba) * 0.5;
+          const phase = (time * 0.8 + m * 0.37) % 1;
+          particles.push({ pos: [rm * Math.cos(am), 5 + phase * 11, rm * Math.sin(am)], color: '#e0f2fe', r: 2.0 });
+        } else if (openFrac > 0.6) {
+          const pRain = (time * 0.95 + m * 0.23) % 1;
+          const pSlide = rotPetalPoint(rCone + pRain * (rAba - rCone), 26, rAba - 2, 6, theta, Math.cos(am), Math.sin(am));
+          particles.push({ pos: pSlide, color: '#38bdf8', r: 2.3 });
+        }
+      }
+
+      // Alavanca / Manivela Única com Catraca na borda externa
+      if (lastLeverPos) {
+        const lx = lastLeverPos[0] * 1.08;
+        const lz = lastLeverPos[2] * 1.08;
+        const leverTip = [lx, 26 - openFrac * 18, lz];
+        lines.push({ from: [lx, -2, lz], to: leverTip, color: '#dc2626', width: 4.0 });
+        if (showLabels) {
+          labels.push({ pos: leverTip, offset: [24, -14], text: 'Alavanca Única (Abre Todas)' });
+        }
+      }
+
+      if (showLabels) {
+        labels.push({ pos: [0, hCone + 4, 0], offset: [0, -18], text: 'Cisterna (52 mil L)' });
+        labels.push({
+          pos: [120 * Math.cos(0.6), 24 + openFrac * 35, 120 * Math.sin(0.6)],
+          offset: [24, -20],
+          text: openFrac > 0.5 ? 'Pétala Aberta (Capta + Chuva)' : 'Pétalas Fechadas (Modo Sol)'
+        });
+      }
+    }
+
+    function drawModuleDetailScene(faces, lines, particles, labels) {
+      const a0 = -0.26;
+      const a1 = 0.26;
+      const rAbaIn = 65;
+      const rAbaOut = 195;
+      const offsetX = -140;
+
+      // Cone central + Aba + Mureta
+      addQuad(
+        faces,
+        [rAbaIn * Math.cos(a0 - 0.08) + offsetX, -24, rAbaIn * Math.sin(a0 - 0.08)],
+        [(rAbaIn - 30) * Math.cos(a0 - 0.08) + offsetX, 16, (rAbaIn - 30) * Math.sin(a0 - 0.08)],
+        [(rAbaIn - 30) * Math.cos(a1 + 0.08) + offsetX, 16, (rAbaIn - 30) * Math.sin(a1 + 0.08)],
+        [rAbaIn * Math.cos(a1 + 0.08) + offsetX, -24, rAbaIn * Math.sin(a1 + 0.08)],
+        '#f3f4f6', 0.95, '#d1d5db'
+      );
+      addQuad(
+        faces,
+        [rAbaIn * Math.cos(a0 - 0.08) + offsetX, -24, rAbaIn * Math.sin(a0 - 0.08)],
+        [rAbaOut * Math.cos(a0 - 0.08) + offsetX, -26, rAbaOut * Math.sin(a0 - 0.08)],
+        [rAbaOut * Math.cos(a1 + 0.08) + offsetX, -26, rAbaOut * Math.sin(a1 + 0.08)],
+        [rAbaIn * Math.cos(a1 + 0.08) + offsetX, -24, rAbaIn * Math.sin(a1 + 0.08)],
+        '#d1d5db', 0.95, '#9ca3af'
+      );
+      addQuad(
+        faces,
+        [rAbaOut * Math.cos(a0 - 0.08) + offsetX, -26, rAbaOut * Math.sin(a0 - 0.08)],
+        [rAbaOut * Math.cos(a0 - 0.08) + offsetX, -17, rAbaOut * Math.sin(a0 - 0.08)],
+        [rAbaOut * Math.cos(a1 + 0.08) + offsetX, -17, rAbaOut * Math.sin(a1 + 0.08)],
+        [rAbaOut * Math.cos(a1 + 0.08) + offsetX, -26, rAbaOut * Math.sin(a1 + 0.08)],
+        '#9ca3af', 1, '#6b7280'
+      );
+
+      const theta = openFrac * (135 * Math.PI / 180);
+      const tempFaces = [];
+      const tempLines = [];
+      const res = buildPetal(tempFaces, tempLines, rAbaIn, rAbaOut - 3, a0, a1, -24, theta, true);
+
+      for (const f of tempFaces) {
+        f.pts = f.pts.map(p => [p[0] + offsetX, p[1], p[2]]);
+        faces.push(f);
+      }
+      for (const l of tempLines) {
+        lines.push({
+          ...l,
+          from: [l.from[0] + offsetX, l.from[1], l.from[2]],
+          to: [l.to[0] + offsetX, l.to[1], l.to[2]]
+        });
+      }
+
+      // Alavanca de acionamento manual acoplada ao bell-crank
+      const bc = [res.bellCrankEnd[0] + offsetX, res.bellCrankEnd[1], res.bellCrankEnd[2]];
+      const pullEnd = [bc[0] + 35, bc[1], bc[2] + 32];
+      lines.push({ from: bc, to: pullEnd, color: '#dc2626', width: 2.5 });
+      lines.push({ from: [pullEnd[0], -28, pullEnd[2]], to: [pullEnd[0], 6 - openFrac * 20, pullEnd[2]], color: '#dc2626', width: 4.2 });
+
+      // Partículas (Vapor quando fechado; Chuva escorrendo para dentro da aba quando aberto)
+      for (let i = 0; i < 8; i++) {
+        const phase = (time * 0.85 + i * 0.14) % 1;
+        const am = a0 + 0.06 + ((i * 0.07) % (a1 - a0 - 0.12));
+        if (openFrac < 0.25) {
+          const rPos = rAbaIn + 15 + ((i * 15) % 90);
+          particles.push({ pos: [rPos * Math.cos(am) + offsetX, -20 + phase * 18, rPos * Math.sin(am)], color: '#e0f2fe', r: 2.4 });
+        } else if (openFrac > 0.5) {
+          const pSlide = rotPetalPoint(rAbaIn + phase * (rAbaOut - rAbaIn), 2, rAbaOut - 3, -19, theta, Math.cos(am), Math.sin(am));
+          particles.push({ pos: [pSlide[0] + offsetX, pSlide[1], pSlide[2]], color: '#38bdf8', r: 2.6 });
+        }
+      }
+
+      if (showLabels) {
+        labels.push({
+          pos: [res.cv00[0] + offsetX, res.cv00[1], res.cv00[2]],
+          offset: [-48, -32],
+          text: openFrac > 0.5 ? 'Pétala Aberta (Funil de Chuva)' : 'Pétala Fechada (Condensador 17°)'
+        });
+        labels.push({
+          pos: [res.elbowPt[0] + offsetX, res.elbowPt[1], res.elbowPt[2]],
+          offset: [55, -24],
+          text: 'Braço Articulado (Tipo Toldo)'
+        });
+        labels.push({
+          pos: [pullEnd[0], -10, pullEnd[2]],
+          offset: [48, 12],
+          text: 'Alavanca + Cabo Sincronizador'
+        });
+        labels.push({
+          pos: [-36, -25, 30],
+          offset: [-66, 20],
+          text: 'Aba da Cisterna (Livre na Chuva)'
+        });
+      }
+    }
+
+    function render() {
+      time += 0.016;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const isLight = document.documentElement.classList.contains('light');
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, isLight ? '#f1f5f9' : '#0f172a');
+      grad.addColorStop(1, isLight ? '#e2e8f0' : '#1e293b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.58;
+      const scale = Math.min(w, h) / (viewMode === 'cistern' ? 400 : 250);
+
+      const faces = [], lines = [], particles = [], labels = [];
+      if (viewMode === 'cistern') {
+        drawCisternScene(faces, lines, particles, labels);
+      } else {
+        drawModuleDetailScene(faces, lines, particles, labels);
+      }
+
+      const projectedFaces = faces.map(f => {
+        const pts2d = f.pts.map(p => project(p, cx, cy, scale));
+        const avgZ = pts2d.reduce((acc, p) => acc + p.z, 0) / pts2d.length;
+        return { ...f, pts2d, avgZ };
+      });
+      projectedFaces.sort((a, b) => b.avgZ - a.avgZ);
+
+      for (const f of projectedFaces) {
+        ctx.save();
+        ctx.globalAlpha = f.alpha;
+        ctx.beginPath();
+        ctx.moveTo(f.pts2d[0].x, f.pts2d[0].y);
+        for (let i = 1; i < f.pts2d.length; i++) ctx.lineTo(f.pts2d[i].x, f.pts2d[i].y);
+        ctx.closePath();
+        ctx.fillStyle = f.color;
+        ctx.fill();
+        if (f.stroke) {
+          ctx.strokeStyle = f.stroke;
+          ctx.lineWidth = 0.85 * dpr;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      for (const l of lines) {
+        const p1 = project(l.from, cx, cy, scale);
+        const p2 = project(l.to, cx, cy, scale);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = l.color;
+        ctx.lineWidth = l.width * dpr;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (const pt of particles) {
+        const p = project(pt.pos, cx, cy, scale);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, pt.r * dpr * zoom, 0, Math.PI * 2);
+        ctx.fillStyle = pt.color;
+        ctx.globalAlpha = 0.88;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.font = `${Math.round(11 * dpr)}px system-ui, -apple-system, sans-serif`;
+      for (const lb of labels) {
+        const p = project(lb.pos, cx, cy, scale);
+        const lx = p.x + lb.offset[0] * dpr;
+        const ly = p.y + lb.offset[1] * dpr;
+        ctx.save();
+        ctx.strokeStyle = isLight ? '#334155' : '#94a3b8';
+        ctx.lineWidth = 1.2 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.8 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+        const tw = ctx.measureText(lb.text).width;
+        const padX = 6 * dpr, boxH = 18 * dpr, boxW = tw + padX * 2;
+        const bx = Math.min(w - boxW - 4 * dpr, Math.max(4 * dpr, lx - boxW * 0.5));
+        const by = Math.min(h - boxH - 4 * dpr, Math.max(4 * dpr, ly - boxH * 0.5));
+        ctx.fillStyle = isLight ? 'rgba(255,255,255,0.92)' : 'rgba(15,23,42,0.90)';
+        ctx.strokeStyle = isLight ? '#94a3b8' : '#475569';
+        ctx.lineWidth = 1 * dpr;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 4 * dpr);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lb.text, bx + padX, by + boxH * 0.5);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    window.addEventListener('themechange', () => {});
+    updateButtons();
+    updateReadout();
+    render();
+  </script>
+</body>
+</html>

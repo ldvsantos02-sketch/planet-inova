@@ -1,0 +1,124 @@
+---
+title: Projetos
+subtitle: Pesquisas em campo e tecnologias em desenvolvimento
+toc-depth: 2
+---
+
+## Campo e território {#projetos-da-coordenação}
+
+:::: {.projetos-grade}
+
+::: {.projeto-resumo #salvaguarda-de-sistemas-agrícolas-tradicionais}
+![](assets/rocado-jeremoabo.jpg){fig-alt="" loading="lazy"}
+
+### [Salvaguarda de sistemas agrícolas tradicionais](projetos/sistemas-agricolas.qmd) {#titulo-sistemas-agricolas}
+
+Jeremoabo (BA): práticas de cultivo e transmissão de saberes nas comunidades do semiárido.
+:::
+
+::: {.projeto-resumo #unidade-de-referência-técnica-em-geotêxteis-para-controle-de-erosão}
+![](assets/geotexteis-campo.jpg){fig-alt="" loading="lazy"}
+
+### [Unidade de referência técnica em geotêxteis para controle de erosão](projetos/geotexteis.qmd) {#titulo-geotexteis}
+
+Parcelas de campo para comparar a proteção do solo por diferentes coberturas.
+:::
+::::
+
+## Fibras, água e recuperação de taludes {#fibras}
+
+:::: {.projetos-grade}
+
+::: {.projeto-resumo #geocélulas-e-geogrelhas}
+![](assets/fibras/geocelula.jpg){fig-alt="" loading="lazy"}
+
+### [Geocélulas e geogrelhas](projetos/geocelulas.qmd) {#titulo-geocelulas}
+
+Geocélulas confinam o solo em compartimentos e geogrelhas reforçam a superfície do talude.
+:::
+
+::: {.projeto-resumo #retenção-de-água-bio-sap-e-geocompostos}
+![](assets/fibras/germinacao.jpg){fig-alt="" loading="lazy"}
+
+### [Retenção de água: Bio-SAP e geocompostos](projetos/bio-sap.qmd) {#titulo-bio-sap}
+
+Fibras de taboa e rami combinadas com um núcleo absorvente para a revegetação.
+:::
+
+::: {.projeto-resumo #drenagem-com-fibras-vegetais}
+![](assets/fibras/dreno.jpg){fig-alt="" loading="lazy"}
+
+### [Drenagem com fibras vegetais](projetos/geodrenos.qmd) {#titulo-geodrenos}
+
+Drenos horizontais e verticais de fibras vegetais para conduzir água no solo.
+:::
+
+::: {.projeto-resumo #controle-do-escoamento-cordões-e-paliçadas}
+![](assets/fibras/cordao.jpg){fig-alt="" loading="lazy"}
+
+### [Controle do escoamento: cordões e paliçadas](projetos/palicadas.qmd) {#titulo-palicadas}
+
+Cordões vegetados nas vertentes e paliçadas de bambu para reter sedimentos em ravinas.
+:::
+::::
+
+## Projetos tecnológicos {#monitoramento}
+
+:::: {.projetos-grade}
+
+::: {.projeto-resumo #speckle-microplasticos}
+![](assets/speckle/amostras-balanca.webp){fig-alt="" loading="lazy"}
+
+### [Speckle a laser na análise de microplásticos](projetos/speckle.qmd) {#titulo-speckle}
+
+Bancada óptica e análise de imagens para investigar microplásticos em suspensão.
+:::
+
+::: {.projeto-resumo #cleanboner-sensores-no-semiárido}
+![](assets/tecnologia/cleanboner.jpeg){fig-alt="" loading="lazy"}
+
+### [CLEANBONER · sensores no Semiárido](projetos/cleanboner.qmd) {#titulo-cleanboner}
+
+Estação de monitoramento ambiental para locais com energia e conexão intermitentes.
+:::
+
+::: {.projeto-resumo #ics-analyzer-cobertura-do-solo}
+![](assets/tecnologia/ics.png){fig-alt="" loading="lazy"}
+
+### [ICS Analyzer · cobertura do solo](projetos/ics-analyzer.qmd) {#titulo-ics-analyzer}
+
+Leituras de campo para estimar a fração do solo protegida por cobertura.
+:::
+
+::: {.projeto-resumo #evichain-rastreabilidade-documental}
+![](assets/tecnologia/evichain.png){fig-alt="" loading="lazy"}
+
+### [EviChain · rastreabilidade documental](projetos/evichain.qmd) {#titulo-evichain}
+
+Rastreabilidade de documentos, pareceres e decisões.
+:::
+
+::: {.projeto-resumo #avalia-avaliação-de-projetos-de-inovação}
+![](assets/tecnologia/avalia.png){fig-alt="" loading="lazy"}
+
+### [Avalia+ · avaliação de projetos de inovação](projetos/avalia-mais.qmd) {#titulo-avalia-mais}
+
+Submissão de projetos e avaliação cega por pares.
+:::
+
+::: {.projeto-resumo #dessalinizador-modelagem-e-prototipagem}
+![](assets/tecnologia/dessalinizador.jpg){fig-alt="" loading="lazy"}
+
+### [Dessalinizador com pétalas · modelagem e prototipagem](projetos/dessalinizador-petalas.qmd) {#titulo-dessalinizador-petalas}
+
+Simulação interativa das pétalas nos modos de dessalinização e captação de chuva.
+:::
+
+::: {.projeto-resumo #dessalinizador-helicoidal}
+![](assets/tecnologia/torre-helicoidal.jpg){fig-alt="" loading="lazy"}
+
+### [Dessalinizador helicoidal · torre solar MANDACARU](projetos/torre-mandacaru.qmd) {#titulo-torre-mandacaru}
+
+Modelo interativo da torre solar com calha helicoidal para água salobra.
+:::
+::::

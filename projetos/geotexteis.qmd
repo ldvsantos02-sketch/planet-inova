@@ -1,0 +1,17 @@
+---
+title: "Unidade de referência técnica em geotêxteis para controle de erosão"
+toc: false
+lightbox: true
+---
+
+Desde 2025, o grupo testa geotêxteis para proteger o solo. Estudantes e pesquisadores comparam parcelas com diferentes coberturas.
+
+![Parcelas com solo, vegetação e mantas de fibras; na extremidade inferior, tubos de coleta.](../assets/geotexteis-campo.jpg){fig-alt="Parcelas de campo separadas por divisórias, com diferentes coberturas e tubos de coleta." width="540"}
+
+[Descrição dos projetos pela coordenação](https://diegovidalcv.com.br/#projetos)
+
+## Artigo relacionado
+
+[Geotêxteis de taboa expostos à degradação em campo · Scientific Reports](https://doi.org/10.1038/s41598-024-56978-3)
+
+[Voltar aos projetos](../experimentos.qmd#unidade-de-referência-técnica-em-geotêxteis-para-controle-de-erosão)

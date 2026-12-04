@@ -1,0 +1,17 @@
+---
+title: "Dessalinizador helicoidal · torre solar MANDACARU"
+toc: false
+lightbox: true
+resources:
+  - ../assets/simulacoes/
+---
+
+O grupo desenvolve a torre solar MANDACARU para dessalinizar água salobra de poços. Na torre, a água desce por gravidade ao longo de uma calha em espiral. O calor do sol faz evaporar parte da água durante a descida. O vapor se condensa na face interna da cobertura da torre, e o destilado é recolhido separadamente da água que permanece na calha, mais concentrada em sais.
+
+No simulador da torre de 2 m, abra a cúpula para acompanhar o caminho da água pela calha em espiral. Alterne entre o aquecimento solar direto e o modo com apoio térmico. A vazão de destilado e a qualidade da água produzida serão avaliadas em campo.
+
+<iframe title="Simulador da torre helicoidal MANDACARU de 2 m" src="../assets/simulacoes/torre-mandacaru.html" loading="lazy" style="width:100%;height:clamp(520px,75vh,700px);border:0"></iframe>
+
+[Abrir o simulador da torre em página própria](../assets/simulacoes/torre-mandacaru.html)
+
+[Voltar aos projetos](../experimentos.qmd#dessalinizador-helicoidal)

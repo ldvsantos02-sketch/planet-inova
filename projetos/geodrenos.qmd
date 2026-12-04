@@ -1,0 +1,15 @@
+---
+title: "Drenagem com fibras vegetais"
+toc: false
+lightbox: true
+---
+
+O grupo estuda duas soluções de drenagem com fibras vegetais: o geodreno horizontal vivo e o dreno vertical biodegradável.
+
+::: {.galeria-fibras}
+![Peça metálica curva na bancada de trabalho do projeto de geodreno.](../assets/fibras/dreno.jpg){fig-alt="Chapa curva ao lado de parafusos e ferramentas." loading="lazy"}
+:::
+
+[Geodreno vegetal: componentes e pranchas técnicas](https://diegovidalcv.com.br/posts/patente-geodreno/)
+
+[Voltar aos projetos](../experimentos.qmd#drenagem-com-fibras-vegetais)

@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+$body-bg: #faf8f3;
+$body-color: #202d29;
+$primary: #145e5a;
+$link-color: #125955;
+$headings-font-family: Georgia, "Times New Roman", serif;
+$headings-font-weight: 600;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", sans-serif;
+$footer-bg: #f0eee6;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid #d8d9cf; padding-block: .7rem; }
+.navbar-logo { max-height: 3rem; width: auto; }
+.navbar-nav .active { text-decoration: underline; text-underline-offset: .45em; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -.025em; }
+.quarto-title h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { border-color: #d8d9cf; }
+a { text-underline-offset: .18em; }
+.person-card { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; align-items: center; gap: clamp(1rem, 4vw, 2.8rem); padding: 1.5rem; border: 1px solid #d8d9cf; border-radius: .85rem; background: #fffdf9; }
+.person-card img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: .5rem; }
+.person-card p { margin-bottom: .6rem; }
+.person-card h3 { margin-top: 0; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; }
+.lab-grid > div { background: #fffdf9; padding: 1.3rem; border: 1px solid #dadcd2; border-radius: .7rem; }
+.lab-grid h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.lab-grid p:last-child { margin-bottom: 0; }
+@media(max-width: 540px) { .person-card { grid-template-columns: 1fr; } .person-card img { max-width: 11rem; } }
+
+.directory, .group-home { max-width: 72rem; margin-inline: auto; }
+.portrait-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.4rem; }
+.researcher { padding: 1rem; background: #fffdf9; border: 1px solid #dedbd1; border-radius: .75rem; }
+.researcher a { display: block; text-decoration: none; }
+.researcher a:hover h3 { text-decoration: underline; }
+.researcher img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #eeede6; border-radius: .5rem; }
+.researcher h3 { margin: .9rem 0 .3rem; font-size: 1.3rem; }
+.researcher p { margin: 0; }
+.researcher small, .lab-label { color: #49625a; }
+.lab-intro { display: grid; align-items: center; gap: clamp(1rem,4vw,4rem); grid-template-columns: 1fr 1fr; margin: 2.5rem auto 3rem; }
+.lab-intro h1 { font-size: clamp(3rem,7vw,6.5rem); }
+.lab-intro img { width: 100%; border-radius: .75rem; }
+.lab-intro .btn { margin: .25rem .4rem .25rem 0; }
+.lab-label { font-weight: 600; }
+@media(max-width: 760px) { .lab-intro { grid-template-columns: 1fr; } }

@@ -1,0 +1,25 @@
+---
+title: "Controle do escoamento: cordões e paliçadas"
+toc: false
+lightbox: true
+---
+
+O grupo investiga como os cordões vegetados interceptam o escoamento nas encostas e como as paliçadas de bambu retêm sedimentos nas ravinas.
+
+::: {.galeria-fibras}
+![Cordão vegetado ao longo da encosta.](../assets/fibras/cordao.jpg){fig-alt="Fileira de vegetação densa acompanhando o terreno." loading="lazy"}
+
+![Paliçadas de bambu instaladas em sequência no canal erosivo.](../assets/fibras/palicada.jpg){fig-alt="Barreiras transversais de colmos de bambu no leito de uma ravina." loading="lazy"}
+:::
+
+![Simulação espacial da retenção de sedimentos: os mapas comparam cenários ao longo do tempo. As cores representam valores modelados, não fotografias de deposição.](../assets/tecnologia/palicadas.png){fig-alt="Sequência de mapas da ravina com escala de cores." width="640" loading="lazy"}
+
+No acompanhamento de dois anos nos tabuleiros costeiros de Sergipe, a espessura média de sedimento acumulado a montante das paliçadas chegou a 76 cm.
+
+[Estudo técnico sobre paliçadas em ravinas](https://diegovidalcv.com.br/posts/controle-ravinas-palicadas/)
+
+## Artigo relacionado
+
+[Vetiver e paspalum no reforço do solo · Pesquisa Agropecuária Tropical](https://doi.org/10.1590/1983-40632022v5271617)
+
+[Voltar aos projetos](../experimentos.qmd#controle-do-escoamento-cordões-e-paliçadas)

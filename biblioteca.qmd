@@ -1,0 +1,41 @@
+---
+title: Recursos
+subtitle: Livros e materiais didáticos de acesso aberto da coordenação
+toc: false
+---
+
+## Livros para consulta
+
+:::: {.lab-grid}
+::: {}
+### Análise da Paisagem
+
+Interpretação da paisagem e planejamento territorial.
+
+[Abrir livro em PDF](https://diegovidalcv.com.br/books/ciencia-paisagem/An%C3%A1lise-da-Paisagem.pdf)
+:::
+
+::: {}
+### Geotecnologias e SIG
+
+Cartografia, sensoriamento remoto e ferramentas para análise espacial.
+
+[Ler livro on-line](https://diegovidalcv.com.br/books/geotecnologias-sig/)
+:::
+
+::: {}
+### Propriedade intelectual e inovação no agronegócio
+
+Proteção de tecnologias e transferência de conhecimento.
+
+[Consultar o livro](https://diegovidalcv.com.br/books/pi/)
+:::
+::::
+
+## Aulas e materiais de campo
+
+O [acervo didático de Diego Vidal](https://diegovidalcv.com.br/teaching/index.html) reúne aulas de bioengenharia de solos, geotêxteis, análise ambiental e geotecnologias.
+
+## Software
+
+O grupo registra o uso de **RStudio** no [Diretório dos Grupos de Pesquisa do CNPq](http://dgp.cnpq.br/dgp/espelhogrupo/3693796619559675). [Acessar RStudio Desktop](https://posit.co/download/rstudio-desktop/).

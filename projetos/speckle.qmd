@@ -1,0 +1,35 @@
+---
+title: "Speckle a laser na análise de microplásticos"
+toc: false
+lightbox: true
+---
+
+O grupo investiga se as variações do *speckle*, padrão granulado produzido pela luz do laser, permitem estimar a concentração de microplásticos em água.
+
+::: {.galeria-fibras}
+![Porções de solo separadas em recipientes metálicos para a pesagem.](../assets/speckle/amostras-balanca.webp){fig-alt="Cinco recipientes com solo ao lado de uma balança digital." loading="lazy"}
+
+![Bureta e proveta na bancada de preparo.](../assets/speckle/vidraria-bancada.webp){fig-alt="Uma pessoa posiciona a bureta junto ao suporte. A proveta está à esquerda e os recipientes metálicos, à direita." loading="lazy"}
+:::
+
+![Montagem da bancada para registrar o speckle em amostras de solo.](../assets/speckle/montagem-geral.webp){fig-alt="Tripé à esquerda, ponto vermelho do laser no centro da bancada e recipientes de solo alinhados em primeiro plano." width="720" loading="lazy"}
+
+As matrizes abaixo ilustram dois níveis de atividade do speckle (Rabelo, 2000, figura 1 reproduzida no 29º EIC/UFS).
+
+::: {.galeria-fibras}
+![Alta atividade de speckle.](../assets/speckle/matriz-alta-atividade.png){fig-alt="Matriz em tons de cinza com uma faixa diagonal clara sobre fundo preto." loading="lazy"}
+
+![Baixa atividade de speckle.](../assets/speckle/matriz-baixa-atividade.png){fig-alt="Matriz em tons de cinza com pontos distribuídos em uma faixa diagonal larga." loading="lazy"}
+:::
+
+![Distribuição do sinal óptico em pseudocores.](../assets/speckle/sinal-pseudocores.png){fig-alt="Sobre fundo preto, uma faixa curva reúne pontos azuis e verdes, com áreas amarelas e vermelhas nas extremidades." width="460" loading="lazy"}
+
+![Simulação computacional (esquerda) e histograma de frequências obtido na simulação (direita). Fonte: 29º EIC/UFS, figuras 4.1 e 4.2.](../assets/speckle/eic-simulacao-histograma.png){fig-alt="Dois painéis em pseudocores. O primeiro mostra uma faixa diagonal clara e o segundo, uma faixa curva sobre fundo vermelho." width="680" loading="lazy"}
+
+![Bancada proposta para analisar microplásticos em suspensão.](../assets/speckle/bancada-microplasticos.png){fig-alt="Diagrama da bancada com laser de 632 nm, lente expansora, célula de suspensão, filtro e câmera, acompanhado do protocolo de captura pareada." width="720" loading="lazy"}
+
+## Artigo relacionado
+
+[Resposta do biospeckle à umidade do solo · Brazilian Journal of Development](https://doi.org/10.34117/bjdv6n7-802)
+
+[Voltar aos projetos](../experimentos.qmd#speckle-microplasticos)

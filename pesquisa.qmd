@@ -1,0 +1,44 @@
+---
+title: Pesquisa
+subtitle: Cinco linhas de pesquisa em Geografia, área predominante do grupo no CNPq.
+---
+
+## Bioengenharia de Solos e Geotêxteis Naturais {#bioengenharia}
+
+Como proteger o solo enquanto a vegetação se estabelece? Fibras vegetais e geotêxteis são estudados como materiais para cobrir o terreno e reduzir a erosão.
+
+*5 estudantes · 3 pesquisadores*
+
+## Inovação Tecnológica e Transferência de Conhecimento {#inovação-sustentável}
+
+Que condições permitem levar uma técnica do laboratório ao campo? A linha trata do desenvolvimento de tecnologias e da circulação do conhecimento entre pesquisadores e usuários.
+
+*3 estudantes · 1 pesquisador*
+
+## Planejamento Territorial e Sustentabilidade {#planejamento-territorial}
+
+Como o uso da terra afeta a água, o solo e a vegetação? A leitura da paisagem e a cartografia ajudam a comparar alternativas de ocupação do território.
+
+*2 estudantes · 3 pesquisadores*
+
+## Soluções Baseadas na Natureza (NbS) e Restauração Ecológica {#soluções-baseadas-na-natureza}
+
+Como favorecer a recuperação de áreas degradadas? A linha examina o papel da vegetação e dos processos ecológicos no planejamento de intervenções.
+
+*3 estudantes · 4 pesquisadores*
+
+## Sustentabilidade ambiental e governança tributária sustentável para as cidades {#governanca}
+
+Como os instrumentos tributários municipais se relacionam com os objetivos ambientais das cidades? A linha aproxima governança urbana, política fiscal e sustentabilidade.
+
+*1 estudante · 2 pesquisadores*
+
+## Instituições parceiras
+
+O grupo, formado na UEFS em 2025, registra como parceiros a Universidade Federal Rural de Pernambuco (UFRPE) e o Centro de Ciências Agrárias Aplicadas da Universidade Federal de Sergipe (UFS).
+
+Fonte: [Diretório dos Grupos de Pesquisa do CNPq](http://dgp.cnpq.br/dgp/espelhogrupo/3693796619559675). As contagens são por linha; uma mesma pessoa pode participar de mais de uma.
+
+## Projetos, experimentos e infraestrutura
+
+Conheça os [projetos e experimentos do grupo](experimentos.qmd) ou visite o [acervo de laboratórios e atividades de campo](laboratorios.qmd).

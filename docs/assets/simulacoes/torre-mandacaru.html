@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANDACARU: Dessalinização Térmica Helicoidal (Torre Modular de 2 m)</title>
+  <style>
+    :root { --bg: #0c1322; --panel: #111c30; --border: #283852; --text: #f1f5f9; --muted: #94a3b8; --accent: #22d3ee; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, Segoe UI, Arial, sans-serif; user-select: none; overflow: hidden; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .title-group h1 { margin: 0; font-size: 16px; font-weight: 700; color: #f8fafc; }
+    .title-group p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button { background: #1e293b; color: var(--text); border: 1px solid #334155; border-radius: 6px; padding: 5px 10px; font: inherit; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    button:hover { border-color: var(--accent); }
+    button.active { background: #0e7490; border-color: var(--accent); color: #fff; }
+    label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; background: #162238; padding: 4px 9px; border-radius: 6px; border: 1px solid #24344d; }
+    input[type="range"] { width: 84px; accent-color: var(--accent); }
+    main { position: relative; flex: 1; min-height: 0; }
+    canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    .hud-hint { position: absolute; top: 12px; left: 14px; background: rgba(15,23,42,0.86); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; color: var(--muted); font-size: 12px; pointer-events: none; }
+    .hud-stats { position: absolute; top: 12px; right: 14px; background: rgba(15,23,42,0.9); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; font-size: 12px; pointer-events: none; line-height: 1.55; }
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; background: var(--panel); border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>MANDACARU: Dessalinização Térmica Helicoidal (Torre Modular de 2 m)</h1>
+      <p>Do poço salobro à água de beber no ponto de uso, sem membranas descartáveis e à pressão atmosférica</p>
+    </div>
+    <div class="controls">
+      <button id="btnHeated" class="active">Energia Solar + Apoio Térmico</button>
+      <button id="btnSolar">Somente Sol Direto</button>
+      <button id="btnCut">Vista: Câmara Fechada</button>
+      <button id="btnLabels" class="active">Rótulos: ON</button>
+      <label>Abrir Cúpula <input id="rngExplode" type="range" min="0" max="100" value="0" /><span id="valExplode">0%</span></label>
+    </div>
+  </header>
+
+  <main>
+    <canvas id="scene"></canvas>
+    <div class="hud-hint">Arraste para girar em 3D • Roda do mouse para zoom</div>
+    <div class="hud-stats">
+      <strong>Escala objetivada:</strong> Torre vertical modular de 2 m<br/>
+      <strong>Faixa térmica:</strong> 60 a 80 °C (pressão atmosférica)<br/>
+      <strong>Atendimento projetado:</strong> 20 a 30 pessoas/dia (simulado)
+    </div>
+  </main>
+
+  <footer>
+    <div class="legend">
+      <span><i class="dot" style="background:#38bdf8"></i>Água Salobra do Poço (Subindo)</span>
+      <span><i class="dot" style="background:#fb923c"></i>Alimentação Aquecida (60 a 80 °C)</span>
+      <span><i class="dot" style="background:#f1f5f9"></i>Vapor Puro Subindo</span>
+      <span><i class="dot" style="background:#22d3ee"></i>Água Condensada Limpa</span>
+      <span><i class="dot" style="background:#94a3b8"></i>Purga de Salmoura</span>
+      <span><i class="dot" style="background:#f59e0b"></i>Renovação da Lâmina Fina</span>
+    </div>
+    <div>UEFS · GETRÓPICOS · Desafio Cidade do Amanhã 2026</div>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+
+    let mode = 'heated';
+    let showLabels = true;
+    const turns = 6;
+    let explode = 0;
+    let rotX = 0.26, rotY = -0.25, zoom = 1.0, tSec = 0;
+
+    const btnHeated = document.getElementById('btnHeated');
+    const btnSolar = document.getElementById('btnSolar');
+    const btnCut = document.getElementById('btnCut');
+    const btnLabels = document.getElementById('btnLabels');
+    const rngExplode = document.getElementById('rngExplode');
+
+    btnHeated.onclick = () => { mode = 'heated'; btnHeated.classList.add('active'); btnSolar.classList.remove('active'); };
+    btnSolar.onclick = () => { mode = 'solar'; btnSolar.classList.add('active'); btnHeated.classList.remove('active'); };
+    btnCut.onclick = () => {
+      explode = explode < 0.3 ? 0.65 : 0.0;
+      rngExplode.value = Math.round(explode * 100);
+      document.getElementById('valExplode').textContent = rngExplode.value + '%';
+      btnCut.textContent = explode > 0.3 ? 'Vista: Corte Funcional' : 'Vista: Câmara Fechada';
+    };
+    btnLabels.onclick = () => { showLabels = !showLabels; btnLabels.classList.toggle('active', showLabels); btnLabels.textContent = showLabels ? 'Rótulos: ON' : 'Rótulos: OFF'; };
+    rngExplode.oninput = (e) => {
+      explode = +e.target.value / 100;
+      document.getElementById('valExplode').textContent = e.target.value + '%';
+    };
+
+    let drag = false, lx = 0, ly = 0;
+    canvas.onpointerdown = (e) => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); };
+    canvas.onpointermove = (e) => {
+      if (!drag) return;
+      rotY += (e.clientX - lx) * 0.008;
+      rotX = Math.max(-0.15, Math.min(1.35, rotX + (e.clientY - ly) * 0.008));
+      lx = e.clientX; ly = e.clientY;
+    };
+    canvas.onpointerup = () => drag = false;
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.max(0.55, Math.min(2.2, zoom - e.deltaY * 0.001)); }, { passive: false });
+
+    function project(p, cx, cy, scale) {
+      const cy0 = Math.cos(rotY), sy0 = Math.sin(rotY);
+      const cx0 = Math.cos(rotX), sx0 = Math.sin(rotX);
+      const x1 = p[0] * cy0 - p[2] * sy0;
+      const z1 = p[0] * sy0 + p[2] * cy0;
+      const y2 = p[1] * cx0 - z1 * sx0;
+      const z2 = p[1] * sx0 + z1 * cx0;
+      const dist = 940;
+      const f = (dist / Math.max(140, dist + z2)) * scale * zoom;
+      return { x: cx + x1 * f, y: cy - y2 * f, z: z2 };
+    }
+
+    function shade(rgb, p0, p1, p2, a = 1) {
+      const u = [p1[0]-p0[0], p1[1]-p0[1], p1[2]-p0[2]];
+      const v = [p2[0]-p0[0], p2[1]-p0[1], p2[2]-p0[2]];
+      const n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
+      const ln = Math.hypot(n[0], n[1], n[2]) || 1;
+      const dot = (n[0]*0.42 + n[1]*0.80 + n[2]*0.42) / ln;
+      const br = 0.60 + 0.40 * Math.abs(dot);
+      return `rgba(${Math.min(255,Math.round(rgb[0]*br))},${Math.min(255,Math.round(rgb[1]*br))},${Math.min(255,Math.round(rgb[2]*br))},${a})`;
+    }
+
+    function sampleCurve(pts, n = 28) {
+      let dense = [];
+      const sub = Math.max(2, Math.floor(n / (pts.length - 1)));
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        for (let k = 0; k < sub + (i === pts.length - 2 ? 1 : 0); k++) {
+          const s = k / sub;
+          dense.push([a[0]+(b[0]-a[0])*s, a[1]+(b[1]-a[1])*s, a[2]+(b[2]-a[2])*s]);
+        }
+      }
+      for (let pass = 0; pass < 2; pass++) {
+        const sm = [dense[0]];
+        for (let i = 1; i < dense.length - 1; i++) {
+          sm.push([0,1,2].map(c => 0.25*dense[i-1][c] + 0.5*dense[i][c] + 0.25*dense[i+1][c]));
+        }
+        sm.push(dense[dense.length - 1]);
+        dense = sm;
+      }
+      return dense;
+    }
+
+    function interp(pts, f) {
+      f = Math.max(0, Math.min(0.9999, f));
+      const p = f * (pts.length - 1), i = Math.floor(p), r = p - i;
+      const a = pts[i], b = pts[Math.min(pts.length - 1, i + 1)];
+      return [a[0]+(b[0]-a[0])*r, a[1]+(b[1]-a[1])*r, a[2]+(b[2]-a[2])*r];
+    }
+
+    function drawArrow(p1, p2, col, dpr) {
+      const dx = p2.x - p1.x, dy = p2.y - p1.y, ln = Math.hypot(dx, dy);
+      if (ln < 1) return;
+      const ux = dx / ln, uy = dy / ln, nx = -uy, ny = ux, sz = 7 * dpr;
+      ctx.beginPath();
+      ctx.moveTo(p2.x, p2.y);
+      ctx.lineTo(p2.x - ux * sz * 1.4 + nx * sz * 0.75, p2.y - uy * sz * 1.4 + ny * sz * 0.75);
+      ctx.lineTo(p2.x - ux * sz * 1.4 - nx * sz * 0.75, p2.y - uy * sz * 1.4 - ny * sz * 0.75);
+      ctx.closePath();
+      ctx.fillStyle = col;
+      ctx.fill();
+    }
+
+    function loop() {
+      tSec += 0.016;
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.48, cy = h * 0.58, scale = Math.min(w, h) / 440;
+      const k = 0.50, yFloor = -136, yBench = -88, yBase = yBench + 4;
+      const hCam = 400 * k, zTop = 368 * k, passo = 56 * k;
+      const rTop = 50 * k, rBot = 120 * k, halfW = 24 * k, abaH = 8 * k;
+      const rBase = 156 * k, rCovBot = 150 * k, rCovTop = 80 * k;
+
+      const faces = [], lines = [], parts = [], arrows = [];
+      const quad = (p0,p1,p2,p3,rgb,a=1,st=null) => faces.push({ pts:[p0,p1,p2,p3], fill:shade(rgb,p0,p1,p2,a), st });
+      const cylY = (x0,z0,yb,yt,rb,rt,rgb,a=1,st=null,segs=18) => {
+        for (let i=0;i<segs;i++) {
+          const a0 = i/segs*Math.PI*2, a1 = (i+1)/segs*Math.PI*2;
+          const c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+          quad([x0+rb*c0,yb,z0+rb*s0],[x0+rt*c0,yt,z0+rt*s0],[x0+rt*c1,yt,z0+rt*s1],[x0+rb*c1,yb,z0+rb*s1],rgb,a,st);
+        }
+      };
+      const discY = (x0,z0,yv,ri,ro,rgb,a=1,st=null,segs=22) => {
+        for (let i=0;i<segs;i++) {
+          const a0 = i/segs*Math.PI*2, a1 = (i+1)/segs*Math.PI*2;
+          const c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+          quad([x0+ri*c0,yv,z0+ri*s0],[x0+ro*c0,yv,z0+ro*s0],[x0+ro*c1,yv,z0+ro*s1],[x0+ri*c1,yv,z0+ri*s1],rgb,a,st);
+        }
+      };
+      const box = (x0,y0,z0,dx,dy,dz,rgb,a=1) => {
+        const x1=x0+dx,y1=y0+dy,z1=z0+dz;
+        quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],rgb,a);
+        quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],rgb,a);
+        quad([x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],rgb,a);
+        quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],rgb,a);
+        quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],rgb,a);
+      };
+
+      box(-245, yFloor - 6, -120, 490, 6, 240, [22, 32, 48]);
+      box(-102, yBench - 6, -98, 204, 6, 196, [38, 52, 72]);
+      for (const lx of [-94, 88]) for (const lz of [-90, 84]) box(lx, yFloor, lz, 6, yBench - 6 - yFloor, 6, [51, 65, 85]);
+
+      discY(0, 0, yBase, 0, rBase, [55, 110, 145], 1, 'rgba(30,64,90,0.6)');
+      discY(0, 0, yBase + 1.5, rCovBot - 6, rCovBot + 2, [20, 184, 166], 0.95);
+      cylY(0, 0, yBase, yBase + 7.5, rCovBot + 2, rCovBot + 2, [40, 150, 162], 1);
+      cylY(0, 0, yBase, yBase + 384 * k, 3.0, 3.0, [148, 163, 184], 1, null, 10);
+      box(43, yBase + 1, 3, 26, 9, 10, [56, 120, 160]);
+
+      const steps = turns * 22;
+      const ptH = (fr, dr, dy) => {
+        const ang = fr * turns * Math.PI * 2;
+        const rm = rTop + (rBot - rTop) * (fr * (turns / 6));
+        const y = yBase + zTop - fr * turns * passo + dy;
+        const r = rm + dr;
+        return [r * Math.cos(ang), y, r * Math.sin(ang)];
+      };
+      for (let i = 0; i < steps; i++) {
+        const f0 = i / steps, f1 = (i + 1) / steps;
+        const b0i = ptH(f0, -halfW, 0), b0o = ptH(f0, halfW, 0), b1o = ptH(f1, halfW, 0), b1i = ptH(f1, -halfW, 0);
+        quad(b0i, b0o, b1o, b1i, [23, 56, 74], 1, 'rgba(15,38,52,0.8)');
+        const tf = mode === 'heated' ? (1 - 0.65 * f0) : 0.25;
+        quad(ptH(f0,-halfW+1,1.5), ptH(f0,halfW-1,1.5), ptH(f1,halfW-1,1.5), ptH(f1,-halfW+1,1.5), [14 + Math.round(90*tf), 150, 233], 0.88);
+        quad(b0i, ptH(f0,-halfW,abaH), ptH(f1,-halfW,abaH), b1i, [100, 116, 139], 0.9);
+        quad(b0o, ptH(f0,halfW,abaH), ptH(f1,halfW,abaH), b1o, [100, 116, 139], 0.9);
+        if (i % 4 === 0) lines.push({ a:[0, b0i[1]-1.4, 0], b:b0o, c:'rgba(148,163,184,0.75)', w:1.8 });
+        if (i % 2 === 0) lines.push({ a:ptH(f0,-halfW+1,2.0), b:ptH(f0,halfW-1,2.0), c:'#f59e0b', w:2 });
+      }
+      box(14, yBase + zTop + 5, -4, 20, 6, 8, [65, 146, 113]);
+
+      const wellX = 178, wellZ = 14, supX = 166, supZ = -18, heatX = 152, heatZ = -4, brnX = 112, brnZ = 44, flkX = -156, flkZ = 28;
+      cylY(wellX, wellZ, yFloor + 2, yFloor + 48, 30, 30, [2, 132, 199], 0.62, null, 16);
+      cylY(wellX, wellZ, yFloor, yFloor + 64, 32, 32, [56, 189, 248], 0.22, 'rgba(125,211,252,0.58)', 16);
+      box(wellX - 10, yFloor + 3, wellZ - 8, 20, 15, 16, [30, 41, 59]);
+      cylY(supX, supZ, yFloor + 4, yBase + 215, 3.2, 3.2, [148, 163, 184], 1, null, 8);
+      cylY(heatX, heatZ, yFloor + 96, yFloor + 154, 15, 15, mode === 'heated' ? [217, 95, 59] : [100, 116, 139], 1, null, 14);
+      cylY(brnX, brnZ, yFloor + 2, yFloor + 14, 14.5, 14.5, [100, 116, 139], 0.75, null, 12);
+      cylY(brnX, brnZ, yFloor, yFloor + 32, 16, 16, [148, 163, 184], 0.28, 'rgba(148,163,184,0.6)', 12);
+      discY(flkX, flkZ, yFloor, 0, 26, [100, 116, 139], 1, null, 14);
+      cylY(flkX, flkZ, yFloor + 2, yFloor + 18, 21, 17, [34, 211, 238], 0.78, null, 14);
+      cylY(flkX, flkZ, yFloor + 2, yFloor + 44, 22, 8.5, [224, 242, 254], 0.24, 'rgba(125,211,252,0.6)', 14);
+      cylY(flkX, flkZ, yFloor + 44, yFloor + 56, 8.5, 8.5, [224, 242, 254], 0.28, 'rgba(125,211,252,0.6)', 12);
+
+      const yLift = explode * 86, yCovB = yBase + 5.5 + yLift, yCovT = yBase + hCam - 4 + yLift;
+      cylY(0, 0, yCovB, yCovT, rCovBot, rCovTop, [186, 230, 253], 0.18, 'rgba(56,189,248,0.55)', 24);
+      discY(0, 0, yCovT + 2, 0, rCovTop + 4, [131, 151, 162], 0.92, 'rgba(71,85,105,0.8)', 22);
+      const ventX = -24, ventZ = -12;
+      cylY(ventX, ventZ, yCovT + 2, yCovT + 14, 5.0, 5.0, [65, 146, 113], 1, null, 10);
+
+      if (mode === 'solar') {
+        for (let r = -2; r <= 2; r++) {
+          lines.push({ a:[-95 + r*28, yBase + 250, -40], b:[-35 + r*24, yBase + 155, 0], c:'rgba(250,204,21,0.65)', w:2.2 });
+        }
+      }
+
+      const topInY = explode < 0.25 ? yCovT + 3 : yBase + zTop + 11;
+      const tWellUp = sampleCurve([[wellX,yFloor+16,wellZ],[wellX,yFloor+56,wellZ],[166,yFloor+78,5],[heatX,yFloor+96,heatZ]]);
+      const tToTop = sampleCurve([[heatX,yFloor+154,heatZ],[140,yBase+150,-3],[112,topInY+8,-2],[58,topInY+14,0],[25,topInY+2,2]]);
+      const tCond = sampleCurve([[-rCovBot*0.88,yBase+1,rCovBot*0.44],[-116,yBench-10,30],[-144,yFloor+62,flkZ],[flkX,yFloor+52,flkZ]]);
+      const tBrine = sampleCurve([[62,yBase+1,8],[88,yBench-12,28],[brnX,yFloor+38,brnZ],[brnX,yFloor+28,brnZ]]);
+      const hotCol = mode === 'heated' ? '#fb923c' : '#38bdf8';
+      [[tWellUp,'#38bdf8'],[tToTop,hotCol],[tCond,'#22d3ee'],[tBrine,'#94a3b8']].forEach(([pts, col]) => {
+        for (let i=0;i<pts.length-1;i++) lines.push({ a:pts[i], b:pts[i+1], c:col, w:3.4 });
+      });
+
+      arrows.push([interp(tWellUp, 0.42), interp(tWellUp, 0.56), '#38bdf8']);
+      arrows.push([interp(tToTop, 0.28), interp(tToTop, 0.40), hotCol]);
+      arrows.push([interp(tToTop, 0.65), interp(tToTop, 0.77), hotCol]);
+
+      for (let m=0;m<8;m++) {
+        const ab = m * 1.1, pb = (tSec * 0.52 + m / 8) % 1;
+        parts.push({ p:[wellX + 12*Math.cos(ab), yFloor + 6 + pb*39, wellZ + 12*Math.sin(ab)], c:'#bae6fd', r:3.0 });
+      }
+      for (let m=0;m<7;m++) parts.push({ p:interp(tWellUp,(tSec*0.40+m/7)%1), c:'#7dd3fc', r:3.8 });
+      for (let m=0;m<9;m++) parts.push({ p:interp(tToTop,(tSec*0.40+m/9)%1), c:mode==='heated'?'#fdba74':'#7dd3fc', r:3.9 });
+      for (let m=0;m<15;m++) {
+        const ff = (tSec * 0.15 + m / 15) % 1;
+        parts.push({ p:ptH(ff, 0, 2.4), c:(mode==='heated' && ff<0.35)?'#fb923c':'#38bdf8', r:3.0 });
+      }
+      for (let m=0;m<4;m++) parts.push({ p:interp(tBrine,(tSec*0.34+m/4)%1), c:'#94a3b8', r:2.9 });
+
+      if (explode < 0.75) {
+        for (let m=0;m<18;m++) {
+          const av = m/18*Math.PI*2+0.25, pv = (tSec*0.48+m/18)%1;
+          const rv = (0.35 + 0.30*(1 - pv)) * (rTop + rBot) * 0.55;
+          parts.push({ p:[rv*Math.cos(av), yBase + 18 + pv*(hCam - 26), rv*Math.sin(av)], c:'rgba(241,245,249,0.88)', r:3.2 });
+        }
+        for (let m=0;m<5;m++) {
+          const pr = (tSec*0.54+m/5)%1;
+          parts.push({ p:[ventX, yCovT + 14 + pr*24, ventZ], c:`rgba(241,245,249,${(0.92*(1-0.6*pr)).toFixed(2)})`, r:3.1 });
+        }
+        for (let m=0;m<6;m++) parts.push({ p:interp(tCond,(tSec*0.42+m/6)%1), c:'#22d3ee', r:3.5 });
+      }
+
+      const pFaces = faces.map(f => {
+        const q = f.pts.map(p => project(p, cx, cy, scale));
+        return { z: (q[0].z+q[1].z+q[2].z+q[3].z)/4, q, fill: f.fill, st: f.st };
+      }).sort((a,b) => b.z - a.z);
+
+      for (const f of pFaces) {
+        ctx.beginPath();
+        ctx.moveTo(f.q[0].x, f.q[0].y);
+        for (let i=1;i<f.q.length;i++) ctx.lineTo(f.q[i].x, f.q[i].y);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+        if (f.st) { ctx.strokeStyle = f.st; ctx.lineWidth = 1 * dpr; ctx.stroke(); }
+      }
+      for (const l of lines) {
+        const p1 = project(l.a, cx, cy, scale), p2 = project(l.b, cx, cy, scale);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = l.c; ctx.lineWidth = l.w * dpr; ctx.stroke();
+      }
+      for (const [a3, b3, ac] of arrows) {
+        drawArrow(project(a3, cx, cy, scale), project(b3, cx, cy, scale), ac, dpr);
+      }
+      for (const pt of parts) {
+        const q = project(pt.p, cx, cy, scale);
+        ctx.beginPath(); ctx.arc(q.x, q.y, pt.r * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = pt.c; ctx.fill();
+      }
+
+      if (showLabels) {
+        const callouts = [
+          [[wellX, yFloor+28, wellZ+26], '1. Água Salobra do Poço (Sobe)', '#38bdf8', 4, 34],
+          [[heatX+12, yFloor+126, heatZ], mode==='heated'?'2. Aquecimento Solar / Térmico (60 a 80 °C)':'2. Subida Direta ao Topo (Modo Solar)', hotCol, 42, -14],
+          [[32, topInY+12, 0], '3. Entrada no Topo da Torre de 2 m', '#fbbf24', 58, -26],
+          [[-rBot*0.75, yBase+92, 0], '4. Espiral por Gravidade (Torre 2 m)', '#94a3b8', -78, -8],
+          [[-rCovBot*0.65, yBase+12, rCovBot*0.65], '5. Condensação Separada na Cúpula', '#14b8a6', -52, 22],
+          [[flkX, yFloor+28, flkZ+18], '6. Água Limpa no Ponto de Uso', '#22d3ee', -14, 34],
+          [[brnX, yFloor+14, brnZ+14], 'Purga de Salmoura', '#94a3b8', -12, 28],
+          [[ventX, yCovT+18, ventZ], 'Pressão Atmosférica (Sem Membrana)', '#4ade80', -68, -24],
+        ];
+        ctx.font = `${Math.round(12 * dpr)}px system-ui, Arial`;
+        for (const [anc, txt, col, dx, dy] of callouts) {
+          const pa = project(anc, cx, cy, scale);
+          const bx = Math.max(138*dpr, Math.min(w - 148*dpr, pa.x + dx*dpr));
+          const by = Math.max(30*dpr, Math.min(h - 24*dpr, pa.y + dy*dpr));
+          ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(bx, by);
+          ctx.strokeStyle = col; ctx.lineWidth = 1.6 * dpr; ctx.stroke();
+          const tw = ctx.measureText(txt).width + 14 * dpr, th = 22 * dpr;
+          ctx.fillStyle = 'rgba(15,23,42,0.92)';
+          ctx.strokeStyle = col;
+          ctx.beginPath(); ctx.roundRect(bx - tw/2, by - th/2, tw, th, 5 * dpr); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(txt, bx - tw/2 + 7 * dpr, by + 4 * dpr);
+        }
+      }
+
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

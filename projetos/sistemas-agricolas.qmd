@@ -1,0 +1,13 @@
+---
+title: "Salvaguarda de sistemas agrícolas tradicionais"
+toc: false
+lightbox: true
+---
+
+Em **Jeremoabo, no semiárido da Bahia**, a doutoranda **Catuxe Varjão de Santana Oliveira** desenvolve sua pesquisa de tese sobre sistemas agrícolas tradicionais. Como as práticas de cultivo são transmitidas e que relação mantêm com o território onde são utilizadas?
+
+O grupo combina entrevistas de campo, questionários e mapeamento para documentar essas práticas a partir dos relatos de quem as mantém.
+
+![Roçado consorciado em Tranqueira, Jeremoabo (BA), em 19 de agosto de 2026. Acervo de campo da tese de Catuxe Varjão de Santana Oliveira.](../assets/rocado-jeremoabo.jpg){fig-alt="Bananeiras no roçado durante uma visita de campo." width="640" loading="lazy"}
+
+[Voltar aos projetos](../experimentos.qmd#salvaguarda-de-sistemas-agrícolas-tradicionais)

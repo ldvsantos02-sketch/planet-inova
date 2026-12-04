@@ -1,0 +1,11 @@
+---
+title: "CLEANBONER · sensores no Semiárido"
+toc: false
+lightbox: true
+---
+
+Desde 2025, o grupo desenvolve a estação CLEANBONER para monitorar o ambiente em locais com energia e conexão intermitentes. A estação reúne sensores de chuva, temperatura, umidade e radiação. Quando a conexão cai, o registro local permite transmitir as leituras posteriormente. [Conheça a estação e o sistema de monitoramento](https://diegovidalcv.com.br/posts/projeto-cleanboner-monitoramento/).
+
+![CLEANBONER em bancada: montagem dos circuitos durante o desenvolvimento do protótipo.](../assets/tecnologia/cleanboner.jpeg){fig-alt="Componentes e fios ligados a uma placa de ensaio diante de instrumentos de bancada." width="640" loading="lazy"}
+
+[Voltar aos projetos](../experimentos.qmd#cleanboner-sensores-no-semiárido)

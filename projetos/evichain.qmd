@@ -1,0 +1,11 @@
+---
+title: "EviChain · rastreabilidade documental"
+toc: false
+lightbox: true
+---
+
+A equipe desenvolve o EviChain para registrar a ordem em que documentos, pareceres e decisões entram em um processo e verificar alterações posteriores. [Conheça a plataforma](https://diegovidalcv.com.br/posts/projeto-evichain/).
+
+![EviChain: apresentação da plataforma e das etapas de registro e auditoria documental.](../assets/tecnologia/evichain.png){fig-alt="Página do EviChain com etapas de identidade, evidências e auditoria." width="640" loading="lazy"}
+
+[Voltar aos projetos](../experimentos.qmd#evichain-rastreabilidade-documental)

@@ -1,0 +1,23 @@
+.group-home { padding-inline: clamp(.25rem,2vw,1.5rem); }
+.research-questions { margin-bottom: 2rem; }
+.research-questions details { border-bottom: 1px solid #d8d9cf; }
+.research-questions summary { padding: 1rem .25rem; cursor: pointer; color: #125955; font-weight: 600; }
+.research-questions details p { padding: 0 1.35rem; max-width: 70ch; }
+.subtitle { font-size: 1.15rem; color: #4e5b55; }
+
+.galeria-fibras { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1.2rem; margin-block: 1.2rem; }
+.galeria-fibras figure { margin: 0; }
+.galeria-fibras img { width: 100%; height: 17rem; object-fit: contain; background: #edece5; border-radius: .4rem; }
+.galeria-fibras figcaption { text-align: left; }
+
+.projetos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.6rem;
+  margin: 1rem 0 2.5rem;
+}
+.projeto-resumo { position: relative; scroll-margin-top: 6rem; }
+.projeto-resumo img { width: 100%; height: 10rem; object-fit: contain; background: #f1f0ea; border-radius: .4rem; }
+.projeto-resumo h3 { font-size: 1.15rem; margin: .6rem 0; }
+.projeto-resumo p { margin: 0; }
+.projeto-resumo h3 a:first-child::after { content: ""; position: absolute; inset: 0; }

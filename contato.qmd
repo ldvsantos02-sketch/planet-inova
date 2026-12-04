@@ -1,0 +1,20 @@
+---
+title: Contato
+subtitle: Universidade Estadual de Feira de Santana
+toc: false
+---
+
+## Coordenação
+
+[Luiz Diego Vidal Santos](pessoas/diego-vidal.qmd) · Líder do PLANeT-Inova
+
+[E-mail: ldvsantos@uefs.br](mailto:ldvsantos@uefs.br)  
+[Telefone: (75) 3161-8990](tel:+557531618990)
+
+## Endereço
+
+Avenida Transnordestina, s/n · Campus Universitário  
+Novo Horizonte · Feira de Santana, BA  
+CEP 44036-900
+
+[Consultar cadastro certificado no CNPq](http://dgp.cnpq.br/dgp/espelhogrupo/3693796619559675)

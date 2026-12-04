@@ -1,0 +1,11 @@
+---
+title: "ICS Analyzer · cobertura do solo"
+toc: false
+lightbox: true
+---
+
+O grupo desenvolve o ICS Analyzer para calcular o Índice de Cobertura do Solo a partir de leituras de campo. O relatório indica quanto da superfície está protegida e quanto permanece exposta. [Ver a interface e o método de coleta](https://diegovidalcv.com.br/posts/projeto-ics-analyzer/).
+
+![ICS Analyzer: página de entrada para o sistema de análise da cobertura do solo e para o manual.](../assets/tecnologia/ics.png){fig-alt="Tela inicial do ICS Analyzer com opções de acesso ao sistema e ao manual." width="640" loading="lazy"}
+
+[Voltar aos projetos](../experimentos.qmd#ics-analyzer-cobertura-do-solo)

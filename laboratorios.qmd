@@ -1,0 +1,37 @@
+---
+title: Laboratórios
+subtitle: Infraestrutura e registros de pesquisa dos integrantes
+lightbox: true
+---
+
+## Laboratório de Erosão e Sedimentação · UFS
+
+<img src="assets/labes.png" alt="LABES — Laboratório de Erosão e Sedimentação, DEA/UFS" width="205">
+
+O **LABES** pertence à Universidade Federal de Sergipe. Sob a coordenação de Francisco Sandro Rodrigues Holanda, integrante do PLANeT-Inova, o laboratório desenvolve atividades de conservação do solo e da água no Campus Rural da UFS.
+
+## GEOTRÓPICOS · UEFS
+
+<img src="assets/geotropicos.png" alt="GEOTRÓPICOS — Laboratório de Estudos da Dinâmica e Gestão do Ambiente Tropical" width="175">
+
+O **Laboratório de Estudos da Dinâmica e Gestão do Ambiente Tropical (GEOTRÓPICOS)**, da Universidade Estadual de Feira de Santana, estuda a dinâmica e a gestão dos ambientes tropicais.
+
+## UDTI Conservação · Campus Rural da UFS {#udti}
+
+<img src="assets/udti-conservacao.png" alt="UDTI Conservação" width="175">
+
+No Campus Rural da UFS, a **Unidade de Difusão Tecnológica e de Inovação de Conservação do Solo e da Água** reúne estudantes de graduação e pós-graduação em atividades de campo com o LABES.
+
+[Conheça a atividade de conservação do solo no Campus Rural (UFS)](https://www.ufs.br/conteudo/72187-laboratorio-promove-acao-de-conservacao-do-solo-no-campus-rural-da-ufs)
+
+## Do campo à análise dos materiais
+
+**Amostragem de solo.** A coleta de um bloco preserva parte da estrutura do terreno para análise. No registro abaixo, o solo é recortado ao lado de uma faixa de vegetação.
+
+![Preparação de um bloco de solo no talude.](assets/cisalhamento.jpg){fig-alt="Duas pessoas recortam as faces de um bloco de solo junto à vegetação." width="520"}
+
+**Estrutura dos geocompostos.** O desenho técnico mostra a disposição das camadas fibrosas e da malha interna. Diferentemente da fotografia de campo, este registro destaca a construção do material.
+
+![Esquema em perspectiva das camadas de um geocomposto.](assets/geocomposto-lab.jpg){fig-alt="Desenho técnico com camadas de fibras separadas para mostrar a malha entre elas." width="430"}
+
+[Ver os projetos e experimentos](experimentos.qmd) · [Consultar os artigos](publicacoes.qmd)

@@ -1,0 +1,19 @@
+---
+title: "Dessalinizador com pétalas · modelagem e prototipagem"
+toc: false
+lightbox: true
+resources:
+  - ../assets/simulacoes/
+---
+
+O grupo modela um dessalinizador com pétalas articuladas, simula sua abertura para captar chuva e prepara as peças para impressão 3D.
+
+![Modelo 3D no modo de captação de chuva: as pétalas aparecem abertas sobre a cisterna. A imagem ilustra a configuração prevista, não um ensaio de dessalinização.](../assets/tecnologia/dessalinizador.jpg){fig-alt="Vista do modelo com pétalas articuladas, alavanca e cisterna identificadas." width="640" loading="lazy"}
+
+No simulador, altere o número de pétalas e a abertura para comparar a configuração de dessalinização com a de captação de chuva. As estimativas de produção são do modelo.
+
+<iframe title="Simulador da cisterna com pétalas articuladas" src="../assets/simulacoes/cisterna-petalas.html" loading="lazy" style="width:100%;height:clamp(460px,70vh,650px);border:0"></iframe>
+
+[Abrir o simulador da cisterna em página própria](../assets/simulacoes/cisterna-petalas.html)
+
+[Voltar aos projetos](../experimentos.qmd#dessalinizador-modelagem-e-prototipagem)

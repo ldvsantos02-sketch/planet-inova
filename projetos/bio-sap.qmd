@@ -1,0 +1,19 @@
+---
+title: "Retenção de água: Bio-SAP e geocompostos"
+toc: false
+lightbox: true
+---
+
+A equipe testa o Bio-SAP, um biopolímero de taboa, para reter água durante a revegetação. Nos geocompostos, o material fica entre camadas de fibras.
+
+::: {.galeria-fibras}
+![Material vegetal do ensaio de compatibilidade, com as raízes expostas para observação.](../assets/fibras/germinacao.jpg){fig-alt="Amostras de plantas dispostas em sequência sobre fundo claro." loading="lazy"}
+
+![Amostra de geocomposto: a malha externa mantém as fibras no lugar.](../assets/fibras/multicamada.jpg){fig-alt="Painel retangular de fibras vegetais envolvido por uma malha." loading="lazy"}
+:::
+
+Nos ensaios com geocompostos de taboa e rami, o material manteve a integridade estrutural por 180 dias em condições tropicais.
+
+[Ensaio com Bio-SAP](https://diegovidalcv.com.br/posts/bio-sap-biopolimero-taboa/) · [Geocompostos de taboa e rami](https://diegovidalcv.com.br/posts/geocompostos-hidrorretentores-typha-rami/)
+
+[Voltar aos projetos](../experimentos.qmd#retenção-de-água-bio-sap-e-geocompostos)
