@@ -47,9 +47,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-2d6556ef3525f7da100cb1908cd4b906.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -170,7 +167,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#laboratório-de-erosão-e-sedimentação-ufs" id="toc-laboratório-de-erosão-e-sedimentação-ufs" class="nav-link active" data-scroll-target="#laboratório-de-erosão-e-sedimentação-ufs">Laboratório de Erosão e Sedimentação · UFS</a></li>
   <li><a href="#geotrópicos-uefs" id="toc-geotrópicos-uefs" class="nav-link" data-scroll-target="#geotrópicos-uefs">GEOTRÓPICOS · UEFS</a></li>
   <li><a href="#udti" id="toc-udti" class="nav-link" data-scroll-target="#udti">UDTI Conservação · Campus Rural da UFS</a></li>
-  <li><a href="#do-campo-à-análise-dos-materiais" id="toc-do-campo-à-análise-dos-materiais" class="nav-link" data-scroll-target="#do-campo-à-análise-dos-materiais">Do campo à análise dos materiais</a></li>
   </ul>
 </nav>
     </div>
@@ -212,23 +208,6 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="assets/udti-conservacao.png" alt="UDTI Conservação" width="175"></p>
 <p>No Campus Rural da UFS, a <strong>Unidade de Difusão Tecnológica e de Inovação de Conservação do Solo e da Água</strong> reúne estudantes de graduação e pós-graduação em atividades de campo com o LABES.</p>
 <p><a href="https://www.ufs.br/conteudo/72187-laboratorio-promove-acao-de-conservacao-do-solo-no-campus-rural-da-ufs">Conheça a atividade de conservação do solo no Campus Rural (UFS)</a></p>
-</section>
-<section id="do-campo-à-análise-dos-materiais" class="level2">
-<h2 class="anchored" data-anchor-id="do-campo-à-análise-dos-materiais">Do campo à análise dos materiais</h2>
-<p><strong>Amostragem de solo.</strong> A coleta de um bloco preserva parte da estrutura do terreno para análise. No registro abaixo, o solo é recortado ao lado de uma faixa de vegetação.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="assets/cisalhamento.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Preparação de um bloco de solo no talude."><img src="assets/cisalhamento.jpg" class="img-fluid figure-img" alt="Duas pessoas recortam as faces de um bloco de solo junto à vegetação." width="520"></a></p>
-<figcaption>Preparação de um bloco de solo no talude.</figcaption>
-</figure>
-</div>
-<p><strong>Estrutura dos geocompostos.</strong> O desenho técnico mostra a disposição das camadas fibrosas e da malha interna. Diferentemente da fotografia de campo, este registro destaca a construção do material.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="assets/geocomposto-lab.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Esquema em perspectiva das camadas de um geocomposto."><img src="assets/geocomposto-lab.jpg" class="img-fluid figure-img" alt="Desenho técnico com camadas de fibras separadas para mostrar a malha entre elas." width="430"></a></p>
-<figcaption>Esquema em perspectiva das camadas de um geocomposto.</figcaption>
-</figure>
-</div>
 <p><a href="./experimentos.html">Ver os projetos e experimentos</a> · <a href="./publicacoes.html">Consultar os artigos</a></p>
 
 
@@ -725,38 +704,6 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
