@@ -16,4 +16,9 @@ Nos ensaios com geocompostos de taboa e rami, o material manteve a integridade e
 
 [Ensaio com Bio-SAP](https://diegovidalcv.com.br/posts/bio-sap-biopolimero-taboa/) · [Geocompostos de taboa e rami](https://diegovidalcv.com.br/posts/geocompostos-hidrorretentores-typha-rami/)
 
+## Artigos publicados
+
+- [Absorção de água e expansão radial dos núcleos de Bio-SAP de taboa · Journal of Materials Science: Composites (2026)](https://doi.org/10.1186/s42252-026-00113-0)
+- [Estabilidade mecânica e degradação do compósito de taboa e rami · Journal of Materials Science: Materials in Engineering (2026)](https://doi.org/10.1186/s40712-026-00567-x)
+
 [Voltar aos projetos](../experimentos.qmd#retenção-de-água-bio-sap-e-geocompostos)

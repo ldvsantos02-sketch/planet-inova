@@ -8,4 +8,8 @@ O grupo desenvolve o Avalia+ para acompanhar cada projeto da submissão ao parec
 
 ![Avalia+: página de apresentação da plataforma de processos seletivos.](../assets/tecnologia/avalia.png){fig-alt="Tela de apresentação do Avalia+ com acesso às funcionalidades." width="640" loading="lazy"}
 
+## Artigo publicado
+
+[Arquitetura e segurança criptográfica da plataforma Avalia+Tec · SoftwareX (2026)](https://doi.org/10.1016/j.softx.2026.102614)
+
 [Voltar aos projetos](../experimentos.qmd#avalia-avaliação-de-projetos-de-inovação)

@@ -1,26 +1,112 @@
 ---
 title: Publicações
-subtitle: Seleção de artigos com participação da coordenação
+subtitle: Artigos em periódicos científicos
+toc: true
+toc-title: Por ano
 ---
 
-Os trabalhos abaixo acompanham uma questão de campo: como o material e a exposição ao ambiente afetam o desempenho de um geotêxtil? A seleção inclui colaborações anteriores ao grupo.
+Esta seleção reúne artigos publicados por integrantes do PLANeT-Inova. Os trabalhos anteriores à formação do grupo, em 2025, integram a trajetória de pesquisa de seus membros.
+
+## 2026
+
+- [Agricultural productivity and soil and water conservation index in dual‐purpose corn production using fuzzy modeling](https://doi.org/10.1002/agj2.70372) · *Agronomy Journal*
+- [Agroclimatic Zoning to Optimize Crop Suitability under Soil, Water and Terrain Constraints in Tropical Conditions of Brazil](https://www.journaljeai.com/index.php/JEAI/article/view/4260) · *Journal of Experimental Agriculture International*
+- [Architecture of the avalia+Tec platform with cryptographic security for transparent and auditable selection processes](https://doi.org/10.1016/j.softx.2026.102614) · *SoftwareX*
+- [Carbon and soil structure in an ultisol with corn (Zea mays L.) cropping in long-term plots in northeastern Brazil](https://doi.org/10.1016/j.iswcr.2026.100673) · *International Soil and Water Conservation Research*
+- [Conservation Agriculture Improves Soil Resilience by Integrating Physical, Chemical, and Biological Pathways](https://doi.org/10.1002/gcb4.70028) · *Global Change Biology Communications*
+- [Decoupling between water absorption and radial expansion in bio-SAP cores of Typha domingensis for natural geocomposites](https://doi.org/10.1186/s42252-026-00113-0) · *Journal of Materials Science: Composites*
+- [Desempenho morfofisiológico de mudas de Handroanthus impetiginosus produzidas em substratos orgânicos](https://periodicos.ufersa.edu.br/index.php/caatinga/pt_BR/article/view/14351) · *Revista Caatinga*
+- [Digital terroir and ecosystem service auditability via machine learning in geographical indications](https://doi.org/10.1007/s42452-026-08944-z) · *Discover Applied Sciences*
+- [Effects of land use on nitrogen stocks and humic fractions in a Plinthosol of the Brazilian Cerrado](https://doi.org/10.1007/s10457-026-01586-5) · *Agroforestry Systems*
+- [Estoques de carbono azul em gradientes de inundação em manguezal da ilha de Itamaracá, Pernambuco, Brasil](https://periodicos.ufersa.edu.br/index.php/caatinga/pt_BR/article/view/14015) · *Revista Caatinga*
+- [Land-use change reorganizes nitrogen stabilization pathways across deep soil profiles in a Brazilian Cerrado Latosol](https://doi.org/10.1016/j.envc.2026.101484) · *Environmental Challenges*
+- [Mechanical stability and degradation kinetics of a natural fiber biogeosynthetic composite from Typha domingensis and Boehmeria nivea under accelerated aging](https://doi.org/10.1186/s40712-026-00567-x) · *Journal of Materials Science: Materials in Engineering*
+- [Parametric identifiability of a multiplicative USLE erodibility correction for hydraulically impeded Plinthosols](https://doi.org/10.1016/j.ecz.2026.100092) · *Earth Critical Zone*
+- [Sistemas de preparo e plantas de cobertura sobre atributos do solo no Nordeste do Brasil](https://periodicos.ufersa.edu.br/index.php/caatinga/pt_BR/article/view/13794) · *Revista Caatinga*
+- [Structural Quality of an Ultisol Under Long‐Term Different Tillage Systems and Cover Crops With Corn in Northeast Brazil](https://bsssjournals.onlinelibrary.wiley.com/doi/abs/10.1111/sum.70214) · *Soil Use and Management*
+- [Topographic modulation of soil functional indicators in shaded coffee agroforestry systems: a multivariate and network-based approach](https://www.nature.com/articles/s41598-026-37724-3) · *Scientific Reports*
+- [Vegetation Components as Nature‐Based Solutions to Reduce Runoff and Soil Loss in a Brazilian Semi‐Arid Ecosystem](https://onlinelibrary.wiley.com/doi/10.1002/eco.70218) · *Ecohydrology*
+- [Weibull reliability framework linking chemical architecture to functional service life in natural-fiber geotextiles for tropical soil erosion control](https://doi.org/10.1007/s43994-026-00358-2) · *Journal of Umm Al-Qura University for Applied Sciences*
+
+## 2025
+
+- [Analysis of fracture characteristics and biodegradation resistance of natural fibers geotextiles from Typha domingensis, Eleocharis sp., and Syagrus coronata, under waterproofing Resin](https://doi.org/10.1007/s42452-025-06594-1) · *Discover Applied Sciences*
+- [Estratégias para Controle da Erosão Linear em Ambientes Tropicais e Subtropicais](https://doi.org/10.26848/rbgf.v18.4.p2792-2809) · *Revista Brasileira de Geografia Física*
+- [Litter Dynamics and Nutrient Stocks in a Chronosequence of Hyperxerophilous Forest Under the Effect of Clear Felling](https://doi.org/10.1002/ece3.72100) · *Ecology and Evolution*
+- [Matriz de indicadores de ciência e tecnologia relacionados às inovações no uso de biopolímeros pelo setor da construção civil](https://doi.org/10.3895/rts.v21n63.18634) · *Revista Tecnologia e Sociedade*
+- [PATENTOMETRIA RELACIONADA À TECNOLOGIA 5G E À AGRICULTURA SUSTENTÁVEL](https://doi.org/10.21728/p2p.2025v12n1e-7653) · *P2P E INOVAÇÃO*
+- [Quality of Sodium-Saline Soil Drainage Water and its Classification for Irrigation Purposes in the Brazilian Semi-Arid Region](https://doi.org/10.24857/rgsa.v19n5-093) · *Revista de Gestão Social e Ambiental*
+- [Resistance of Syagrus coronata fibers in waterproof-coated natural geotextiles under environmental degradation](https://doi.org/10.3389/frsus.2025.1552255) · *Frontiers in Sustainability*
 
 ## 2024
 
-[**Resistance of the fiber-derived geotextile from Typha domingensis submitted to field degradation**](https://doi.org/10.1038/s41598-024-56978-3)  
-Resistência de geotêxteis de taboa expostos à degradação em campo.
-
-[**Influence of Sodium Hydroxide Treatment on Fibers for Geotextile Manufacturing**](https://doi.org/10.1021/acsomega.4c05602)  
-Tratamento das fibras antes da fabricação do geotêxtil.
+- [An empirical model for branding oriented by the environmental sustainability of the Amazon Rainforest: a hybrid structural equation modeling with fsQCA approach](https://doi.org/10.1007/s44257-024-00011-4) · *Discover Analytics*
+- [ANÁLISE PATENTOMÉTRICA SOBRE AS INOVAÇÕES QUE TÊM COMO BASE O USO DE BIOPOLÍMEROS PELA CONSTRUÇÃO CIVIL PATENTOMETRIC ANALYSIS OF INNOVATIONS BASED ON THE USE OF BIOPOLYMERS IN CIVIL CONSTRUCTION ANÁLISIS DE PATENTES SOBRE INNOVACIONES BASADO EN EL USO DE BIOPOLÍMEROS EN CONSTRUCCIÓN CIVIL](https://doi.org/10.47820/recima21.v5i11.5934) · *RECIMA21 - Revista Científica Multidisciplinar*
+- [Assessment of the entrepreneurial intention of university students using rasch methodology](https://doi.org/10.55905/oelv22n11-074) · *OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA*
+- [Geogrid-type geotextile made from Typha domingensis fibers with high tensile strength for erosion control](https://doi.org/10.1016/j.inv.2024.100025) · *Invention Disclosure*
+- [Impacts of the tillage systems on the production of green corn ( Zea mays L.) in long‐term plots in Northeastern Brazil](https://doi.org/10.1111/sum.13061) · *Soil Use and Management*
+- [Influence of Sodium Hydroxide Treatment on Typha domingensis Fibers for Geotextile Manufacturing](https://doi.org/10.1021/acsomega.4c05602) · *ACS Omega*
+- [Resistance of the fiber-derived geotextile from Typha domingensis submitted to field degradation](https://doi.org/10.1038/s41598-024-56978-3) · *Scientific Reports*
 
 ## 2023
 
-[**Comparison of mechanical performance of different geotextiles manufactured from natural fibers subjected to environmental biodegradation**](https://doi.org/10.1007/s00170-023-12549-w)  
-Comparação do desempenho mecânico de diferentes geotêxteis de fibras naturais.
+- [Aptidão Agrícola das Terras do Alto Sertão do estado de Sergipe, Brasil](https://ajaes.ufra.edu.br/index.php/ajaes/article/view/3601) · *Revista de Ciências Agrárias / Amazonian Journal of Agricultural and Environmental Sciences*
+- [Comparison of mechanical performance of different geotextiles manufactured from natural fibers subjected to environmental biodegradation](https://doi.org/10.1007/s00170-023-12549-w) · *The International Journal of Advanced Manufacturing Technology*
+- [Consumer perception of brand equity based on environmental sustainability – development and validation of a scale](https://doi.org/10.55905/oelv21n6-087) · *OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA*
+- [New connections between brand and environmentally sustainable businesses in the Amazon forest and local business owner’s perception](https://doi.org/10.1186/s42055-023-00055-6) · *Sustainable Earth Reviews*
+- [Purchase intention of Amazon sustainable brands: a hybrid approach of structural equation modeling and Rasch model](https://doi.org/10.1007/s43546-023-00588-0) · *SN Business & Economics*
+- [RELAÇÃO ENTRE A PRODUÇÃO CIENTÍFICA E A PRODUÇÃO TECNOLÓGICA SOBRE AS INOVAÇÕES BASEADAS NA UTILIZAÇÃO DE BIOPOLÍMEROS NA CONSTRUÇÃO CIVIL](https://doi.org/10.47820/recima21.v4i10.4080) · *RECIMA21 - Revista Científica Multidisciplinar*
 
 ## 2022
 
-[**Evaluation of the biotechnical characteristics of vetiver and paspalum grasses for use in soil reinforcement techniques under erosion threat**](https://doi.org/10.1590/1983-40632022v5271617)  
-Características de gramíneas para reforço do solo em áreas sujeitas à erosão.
+- [Brand equity sustentável: levantamento teórico sobre marcas relacionadas a exploração florestal](https://doi.org/10.53660/CLM-159-127) · *CONCILIUM (BRASIL)*
+- [Carbon and Nitrogen Stocks and Microbiological Activity Under Forest-Pasture System and Traditional Pasture in Pernambuco](https://doi.org/10.1590/2179-8087-floram-2021-0068) · *Floresta e Ambiente*
+- [Cerâmica artesanal da região do Baixo São Francisco: potencial de Indicação Geográfica vinculada a sua forma de produção](https://doi.org/10.47385/cadunifoa.v17.n49.3930) · *Cadernos UniFOA*
+- [Characterization of the technological cooperation network in innovations based on the use of biopolymers by the civil construction industry through social network analysis](https://doi.org/10.37118/ijdr.24978.07.2022) · *INTERNATIONAL JOURNAL OF DEVELOPMENT RESEARCH*
+- [Dinâmica hidrossedimentológica do rio Poxim Açú à jusante da Barragem Jaime Umbelino em Sergipe, Brasil](https://doi.org/10.24221/jeap.7.2.2022.3958.073-082) · *Journal of Environmental Analysis and Progress*
+- [Evaluation of the biotechnical characteristics of vetiver and paspalum grasses for use in soil reinforcement techniques under erosion threat](https://doi.org/10.1590/1983-40632022v5271617) · *Pesquisa Agropecuária Tropical*
+- [Evaluation of the root system of Vetiver grass (Chrysopogon zizanioides L. Roberty) using different sampling methods](https://doi.org/10.1186/s40068-022-00262-8) · *Environmental Systems Research*
+- [Matriz de estratégias de inovação para empresas de base tecnológica](https://doi.org/10.53660/conj-1444-z10) · *Conjecturas*
+- [Proteção da Propriedade Intelectual: uma revisão da segurança dos dados digitais e seus desafios](https://doi.org/10.53660/conj-908-i14) · *CONJECTURAS*
+- [Root System of Jatropha curcas Provides Resistance and Strength to the Soil](https://doi.org/10.1080/00103624.2022.2099554) · *Communications in Soil Science and Plant Analysis*
 
-[Catálogo acadêmico da coordenação](https://diegovidalcv.com.br/papers/publicacoes.html)
+## 2021
+
+- [Avaliação de eficiência da implantação de técnica de bioengenharia de solos](https://doi.org/10.26848/rbgf.v14.6.p3417-3432) · *Revista Brasileira de Geografia Física*
+- [BOAT-GENERATED WAVES AND EROSION ON THE SHORE OF THE XINGÓ POWER PLANT RESERVOIR: Ondas geradas por barco e erosão nas margens do reservatório da Usina Hidroelétrica de Xingó](https://doi.org/10.5016/geociencias.v40i1.15218) · *Geosciences = Geociências*
+- [Changes in infiltration under different vegetations coverages in soils of the semiarid Pernambucano Brazil](https://doi.org/10.37118/ijdr.22425.07.2021) · *INTERNATIONAL JOURNAL OF DEVELOPMENT RESEARCH*
+- [Correction of Soil Acidity in an Organic System of Shadowed Coffee](https://doi.org/10.9734/arrb/2021/v36i1030432) · *Annual Research & Review in Biology*
+- [DESENVOLVIMENTO E CARACTERÍSTICAS MORFOMÉTRICAS DO CAPIM VETIVER SUBMETIDAS A DIFERENTES NÍVEIS DE ADUBAÇÃO ORGÂNICA](https://doi.org/10.1590/1983-21252021v34n103rc) · *Revista Caatinga*
+- [Direct Shear Strength on the São Francisco River Bank, Northeastern Brazil, With or Without Roots of Different Native Species](https://doi.org/10.5296/jas.v9i1.17938) · *Journal of Agricultural Studies*
+- [EMPREENDA AGROCAST: PODCASTS PARA IMPULSIONAR AS HABILIDADES EMPREENDEDORAS NAS CIÊNCIAS AGRÁRIAS](https://revista.unitins.br/index.php/humanidadeseinovacao/article/view/5203) · *HUMANIDADES & INOVAÇÃO*
+- [EROSION CONTROL WITH GEOTEXTILES FROM NATURAL FIBERS IN THE MARGIN OF THE SÃO FRANCISCO RIVER](https://doi.org/10.14393/rcg228456549) · *Caminhos de Geografia*
+- [Ferramenta educacional nas Ciências Agrárias: o Programa Empreenda Agro Sustentável como indutor do comportamento empreendedor](https://doi.org/10.31417/educitec.v7.1417) · *Educitec - Revista de Estudos e Pesquisas sobre Ensino Tecnológico*
+- [La relación entre la infraestructura de conocimiento científico y el crecimiento industrial brasileño](https://doi.org/10.14201/alh.24060) · *América Latina Hoy*
+- [MODELO MULTICRITÉRIO DE APOIO À DECISÃO SOBRE O USO DE FUNGOS MICORRÍZICOS EM FABÁCEAS](http://sustenere.co/index.php/rica/article/view/5919) · *Revista Ibero-americana de Ciências Ambientais*
+- [Programa Empreenda AGRO Sustentável: empreendedorismo e inovação no ambiente acadêmico das Ciências Agrárias](http://sustenere.co/index.php/rbadm/article/view/5790) · *REVISTA BRASILEIRA DE ADMINISTRAÇÃO CIENTÍFICA*
+- [Sediment input from the São Francisco River bank, Northeast Brazil, under low discharge period](https://doi.org/10.14350/rig.60244) · *Investigaciones Geográficas*
+- [Soil bioengineering in northeastern Brazil: An Overview](https://doi.org/10.4136/ambi-agua.2650) · *Ambiente e Agua - An Interdisciplinary Journal of Applied Science*
+- [Teaching Entrepreneurship in the Agricultural Sciences: The Practical Case of the Empreenda Agro Sustentável Program](https://doi.org/10.5296/jse.v11i2.18362) · *Journal of Studies in Education*
+- [Uma análise bibliométrica sobre componentes biomecânicos de titânio ligados a elementos betagênicos aplicados em áreas biomédicas e de saúde](https://doi.org/10.33448/rsd-v10i3.12939) · *Research, Society and Development*
+- [World efficiency in the potential production of new technologies under intellectual property assets](https://doi.org/10.1016/j.techsoc.2021.101601) · *Technology in Society*
+
+## 2020
+
+- [A bibliometric analysis of the literature applied to transfer of fuel cell technology](https://doi.org/10.33448/rsd-v9i12.11021) · *Research, Society and Development*
+- [An analysis of overlapping terms to define articles key words](https://doi.org/10.31686/ijier.vol8.iss8.2516) · *International Journal for Innovation Education and Research*
+- [Aplicativo Empreenda Agro Sustentável: ferramenta condutora para o comportamento empreendedor](https://owl.tupa.unesp.br/recodaf/index.php/recodaf/article/view/125) · *REVISTA ELETRÔNICA COMPETÊNCIAS DIGITAIS PARA AGRICULTURA FAMILIAR (RECODAF)*
+- [Apoio familiar no aporte financeiro para novos negócios resultantes de projetos educacionais](https://doi.org/10.5585/cpg.v19n2.18378) · *Cadernos de Pós-graduação*
+- [AVALIAÇÃO DO COMPORTAMENTO DO BIOSPEKLE EM DIFERENTES NÍVEIS DE UMIDADE DO SOLO](https://doi.org/10.34117/bjdv6n7-802) · *Brazilian Journal of Development*
+- [Degradação de geotêxteis de Typha latifolia Linn utilizados em técnicas de bioengenharia de solos](https://doi.org/10.5902/1980509842416) · *Ciência Florestal*
+- [Formação de ondas e os processos erosivos nas margens do lago da UHE Xingó](https://doi.org/10.26848/rbgf.v13.2.p887-902) · *Revista Brasileira de Geografia Física*
+- [Lavem as mãos, mas e o acesso à água? Prospecção tecnológica sobre PD&I em Recursos Hídricos](https://doi.org/10.6008/cbpc2179-6858.2020.006.0015) · *Revista Ibero-Americana de Ciências Ambientais*
+- [Mineração das propriedades industriais direcionadas ao setor agrícola no Brasil / Mining on industrial properties for the agricultural sector in Brazil](https://doi.org/10.34188/bjaerv3n3-034) · *Brazilian Journal of Animal and Environmental Research*
+- [Panorama das startups no setor turístico brasileiro](https://doi.org/10.21747/16463153/44a6) · *PRISMA.COM*
+- [Percepção do turista durante a Pandemia da COVID-19 sobre o setor Hoteleiro de Aracaju/SE utilizando o método Eletronic Data Scraping (EDS)](https://doi.org/10.33448/rsd-v9i10.9282) · *Research, Society and Development*
+- [Percepção sobre Indicadores Tecnológicos, Sustentáveis e Ambientais do Turismo Fluvial do Baixo São Francisco/SE](https://revistas.api.ifpi.edu.br/index.php/ingi/pt_BR/article/view/78) · *Revista INGI*
+- [POLÍTICAS PÚBLICAS DE APOIO À CT&I E DESAFIOS PARA A SUSTENTABILIDADE AMBIENTAL](https://doi.org/10.34624/ilcj.v10i1.20250) · *Internet Latent Corpus Journal*
+- [Processamento digital de imagem na investigação de caminhamento de cupins Nasutitermes corniger (insecta: isoptera)](https://doi.org/10.66205/rvbma.v8i4.555) · *Revista Brasileira de Meio Ambiente*
+- [PROCESSAMENTO DIGITAL DE IMAGENS PARA AVALIAÇÃO DO SISTEMA RADICULAR DO PASPALUM MILLEGRANA SCHRAD](https://doi.org/10.1590/1983-21252020v33n111rc) · *Revista Caatinga*
+- [Prospecção de produtos direcionados à segurança nos procedimentos de estanqueidade em tanques subterrâneos de armazenamento de combustíveis em postos de revenda](https://doi.org/10.6008/cbpc2318-2881.2020.004.0013) · *Nature and Conservation*
+
+[Consultar o catálogo acadêmico completo](https://diegovidalcv.com.br/papers/publicacoes.html)
